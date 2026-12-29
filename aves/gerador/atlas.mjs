@@ -13,6 +13,7 @@ const fr=v=>v-Math.floor(v),H=(a,b=0)=>fr(Math.sin(a*127.1+b*311.7)*43758.5453),
 const N=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(0,1,x-i),v=sm(0,1,y-j);return (H(i,j)*(1-u)+H(i+1,j)*u)*(1-v)+(H(i,j+1)*(1-u)+H(i+1,j+1)*u)*v;};
 const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 export function pintar(esp,pigmento){
+  const fino=esp.detalheNatural;
   const n=LADO*LADO,cor=new Uint8Array(n*4),alt=new Float32Array(n);
   // pena: q = -1 (borda de ataque) .. 1; s = 0 (base) .. 1 (ponta)
   function pena(c,sem,o){
@@ -21,7 +22,7 @@ export function pintar(esp,pigmento){
       const s=1-(j+.5)/c.h,q=(i+.5)/W-1,r0=raq*(1-s*.55)+Math.sin(s*2.6)*.03,d=q-r0,l=d<0?-1:1,ad=Math.abs(d);
       const meia=l<0?larg+r0:larg-r0,px=ad*W;
       // coordenada ao longo da raque de onde sai a barba que passa neste ponto (barbas curvam para a ponta)
-      const rel=Math.min(1,ad/meia),sai=s*c.h-px*ang*(1-.25*rel),k=Math.floor(sai/barba),f=sai/barba-k,s0=Math.max(0,sai/c.h);
+      const rel=Math.min(1,ad/meia),sai=s*c.h-px*ang*(1-.25*rel)+(fino?rel*(1.65*Math.sin(s*31+sem)+.67*Math.sin(s*69+l)):0),k=Math.floor(sai/barba),f=sai/barba-k,s0=Math.max(0,sai/c.h);
       const perf=Math.min(1,Math.pow(Math.max(0,s)/base,.55))*Math.pow(Math.max(0,1-Math.pow(Math.max(0,(s-(1-ponta))/ponta),2.1)),.5)*(l<0&&emarg?1-emarg*sm(.45,.62,s):1);
       const grupo=N(k*.13,sem+l*9),comp=1-rasga*(H(k,sem+l)*.6+grupo*.8);
       let a=sm(0,.035,perf*comp-rel*(1-0*s0));
@@ -32,10 +33,12 @@ export function pintar(esp,pigmento){
       const pe=Math.max(0,1-ad*W/(2.6-1.7*s));if(s<.985)a=Math.max(a,sm(0,.5,pe)*(s<1-ponta*.35?1:0));
       const fioL=.5+.5*Math.cos((f-.5)*6.283),v=.9+.1*fioL-.05*H(k,sem+2)+.05*(grupo-.5);
       const p=pinta?pinta(q,s,rel,l,N(q*3+sem,s*9)):[1,1,1];
-      const luz=v*(1-.10*sm(.6,1,rel)*(l>0?1:0)),o2=((c.y+j)*LADO+c.x+i),raque=sm(0,.6,pe);
+      // Sulcos finos seguem as barbas. A base é sombreada pelas penas sobrepostas.
+      const fibrila=fino&&barba>=9?Math.cos(12.566*f+.53*grupo):0;
+      const luz=v*(1+.028*fibrila)*(fino?.93+.07*sm(.12,.76,s):1)*(1-.10*sm(.6,1,rel)*(l>0?1:0)),o2=((c.y+j)*LADO+c.x+i),raque=sm(0,.6,pe);
       for(let m=0;m<3;m++)cor[o2*4+m]=255*Math.min(1,Math.max(0,p[m]*luz*(1-raque*(o.raqueEsc??.22))));
       cor[o2*4+3]=255*Math.min(1,a);
-      alt[o2]=fioL*.55+raque*3.2+(1-rel*rel)*2.2+grupo*.5;
+      alt[o2]=fibrila*.115+fioL*.55+raque*3.2+(1-rel*rel)*2.2+grupo*.5;
     }
   }
   const P=esp.pintas;
@@ -79,7 +82,7 @@ export function pintar(esp,pigmento){
   // tarso: escudos largos na frente, reticulado atrás
   cheio(CEL.escama,(x,y)=>{const nl=9,l=Math.floor(y*nl),fy=y*nl-l,co=2+(l%2),fx=fr(x*6+(l%2)*.5+.15*N(x*9,y*9)),b=Math.min(sm(0,.13,fy),sm(1,.9,fy),.35+.65*Math.min(sm(0,.1,fx),sm(1,.9,fx)));return[.62+.38*b+.1*(N(x*30,y*30)-.5),b*9+N(x*40,y*40)*1.2];});
   cheio(CEL.ruga,(x,y)=>{const a=N(x*22+3*N(x*7,y*7),y*22),b=N(x*50,y*50+9),v=1-Math.abs(a*2-1);return[.78+.25*(1-v)+.06*b,(1-v)*7+b*2];});
-  cheio(CEL.bico,(x,y)=>{const f=N(x*70,y*3),g=N(x*18+7,y*2.5),m=N(x*14,y*14);return[.9+.06*f+.06*(g-.5)+.05*m,f*.7+g*1.1];});
+  cheio(CEL.bico,(x,y)=>{const f=N(x*70,y*3),g=N(x*18+7,y*2.5),m=N(x*14,y*14);return[.9+.06*f+.06*(g-.5)+.05*m,f*.7+g*1.1+(fino?.38*N(x*140,y*8):0)];});
   cheio(CEL.liso,()=>[1,0]);
   // mapa normal, sem atravessar a borda da célula
   const nor=new Uint8Array(n*4);nor.fill(255);

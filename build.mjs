@@ -1,5 +1,5 @@
 import { build } from 'vite';
-import { copyFile, mkdir, rename, writeFile } from 'node:fs/promises';
+import { copyFile, readFile, mkdir, rename, writeFile } from 'node:fs/promises';
 import { especies } from './aves/index.js';
 
 await build({
@@ -17,5 +17,13 @@ for (const [dir, ext] of [['modelos','glb'], ['sons','mp3']]) {
   }
 }
 for (const name of ['LICENSE','LICENSE-three.txt','LICENSE-meshoptimizer.txt','CREDITOS.md','LICENSING.md']) {
-  await copyFile('aves/' + name, 'site/aves/' + name);
+  const file = 'aves/' + name;
+  if (name.endsWith('.md')) {
+    const base = 'https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/';
+    const text = await readFile(file, 'utf8');
+    await writeFile('site/' + file, text.replace(/\]\((?!https?:|#)([^)]+)\)/g,
+      (_, link) => '](' + new URL(link, base).href + ')'));
+  } else {
+    await copyFile(file, 'site/' + file);
+  }
 }

@@ -1,0 +1,394 @@
+{
+  "garca-branca-pequena": {
+    "autor": "Pablo H Capovilla",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/127051012",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "garca-azul": {
+    "autor": "Guy Babineau",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/335119080",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "savacu": {
+    "autor": "Damien Wallace",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/375798027",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "guara": {
+    "autor": "Garuva 3D",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/gerador/efeitos.mjs",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "sintetico": true
+  },
+  "socozinho": {
+    "autor": "Pablo H Capovilla",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/202004024",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "martim-pescador-grande": {
+    "autor": "Marcello Mastroianni Albuquerque Araújo",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/417534841",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "martim-pescador-verde": {
+    "autor": "Eduardo Luis Beltrocco",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/122012034",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "martim-pescador-pequeno": {
+    "autor": "Fernando Sessegolo",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/37968756",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "pula-pula-ribeirinho": {
+    "autor": "Jennifer Rycenga",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/128745018",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "tapicuru": {
+    "autor": "Garuva 3D",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/gerador/efeitos.mjs",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "sintetico": true
+  },
+  "jacana": {
+    "autor": "Marcello Mastroianni Albuquerque Araújo",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/399019995",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "saracura-do-mato": {
+    "autor": "Fionn Ó Marcaigh",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/328959400",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "coleirinho": {
+    "autor": "Priscila Fornitani",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/352988278",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "chupim": {
+    "autor": "Otto Heringer",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/382905571",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "sabia-poca": {
+    "autor": "Rodrigo Paiva Lázaro",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/419322688",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "andorinha-grande": {
+    "autor": "Pablo H Capovilla",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/389079392",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "tangara": {
+    "autor": "Donald Davesne",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/406144097",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "araponga": {
+    "autor": "Jessica Souza",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/387528891",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "saira-militar": {
+    "autor": "Garuva 3D",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/gerador/efeitos.mjs",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "sintetico": true
+  },
+  "sabia-coleira": {
+    "autor": "Joaquín Krasuk",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/324412586",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "sai-azul": {
+    "autor": "Garuva 3D",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/gerador/efeitos.mjs",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "sintetico": true
+  },
+  "gaturamo-verdadeiro": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/326589195",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "teque-teque": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/373069998",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "pula-pula": {
+    "autor": "Pablo H Capovilla",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/344956526",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "bem-te-vi": {
+    "autor": "Rogério Gribel",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/419847205",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "tucano-de-bico-verde": {
+    "autor": "Aleksey (aleosha)",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/408330665",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "saira-sete-cores": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/332645371",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "quero-quero": {
+    "autor": "mazzeroti",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/237774837",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "garca-branca-grande": {
+    "autor": "Connor Haindfield",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/419970831",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "canario-da-terra": {
+    "autor": "Rodrigo Paiva Lázaro",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/146612834",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "urubu-preto": {
+    "autor": "Richard Littauer",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/60740639",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "tie-preto": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/326211783",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "bentevizinho-de-penacho-vermelho": {
+    "autor": "Priscila Fornitani",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/276758284",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "rolinha-roxa": {
+    "autor": "Leonardo Bergamini",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/102654855",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "cambacica": {
+    "autor": "Pedro Henrique Maloso Ramos",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/200454203",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "periquito-verde": {
+    "autor": "Cajá-manga",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/198200918",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "gralha-azul": {
+    "autor": "Tomás Carranza Perales",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/266693242",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "gaviao-carijo": {
+    "autor": "Jessica Souza",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/393470859",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "suiriri": {
+    "autor": "Richard Littauer",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/331509006",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "joao-de-barro": {
+    "autor": "Kuroru",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/280081220",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "lavadeira-mascarada": {
+    "autor": "Miguel A. Paixão",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/259671475",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "asa-branca": {
+    "autor": "Ricardo Mitidieri",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/77035672",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "sanhaco-cinzento": {
+    "autor": "Rodrigo Paiva Lazaro",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/126287240",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "pardal": {
+    "autor": "sh_rodes",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/182043356",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "tie-sangue": {
+    "autor": "Paula Romano",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/289630413",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "guaxe": {
+    "autor": "Paulo C. O. Cunha",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/286872274",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "sabia-laranjeira": {
+    "autor": "Joaquín (Joaquín Krasuk)",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/316955140",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "corruira": {
+    "autor": "Vincent Mia Edie Verheyen",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/318898094",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  },
+  "tico-tico": {
+    "autor": "Cristiane Colodel",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/412305713",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtro e volume"
+  }
+}

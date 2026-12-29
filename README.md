@@ -1,10 +1,10 @@
 # Aves da Mata Atlântica em 3D
 
-[Explorar a galeria](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Ver as 25 espécies](aves/README.md#espécies) · [Baixar modelos GLB](aves/modelos/) · [Consultar créditos](aves/CREDITOS.md)
+[Explorar a galeria](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Ver as 49 espécies](aves/README.md#espécies) · [Baixar modelos GLB](aves/modelos/) · [Consultar créditos](aves/CREDITOS.md)
 
-Do bem-te-vi ao tucano-de-bico-verde, esta coleção reúne **25 espécies registradas em Garuva, Santa Catarina**. Na galeria, você pode girar os modelos, observar o voo e ouvir os cantos. Cada ave tem um esqueleto animado e três níveis de detalhe. A coleção inclui [25 gravações](aves/sons/).
+Do bem-te-vi ao tucano-de-bico-verde, esta coleção reúne **49 espécies registradas em Garuva, Santa Catarina**. Na galeria, você pode girar os modelos, observar o voo e ouvir os cantos. Cada ave tem um esqueleto animado e três níveis de detalhe. Há [45 gravações de campo](aves/CREDITOS.md#sons). Para o guará, o tapicuru, a saíra-militar e o saí-azul, a galeria oferece efeitos sintéticos identificados como simulações.
 
-*Explore 25 animated bird species from southern Brazil in the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) or download the GLB files for Three.js and Blender.*
+*Explore 49 animated bird species from southern Brazil in the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) or download the GLB files for Three.js and Blender. Audio includes 45 field recordings and four clearly marked synthetic effects.*
 
 ## Como usar os modelos
 
@@ -35,4 +35,4 @@ Garuva 3D · Arlindo Ferretti Junior
 
 - O código próprio usa a [licença MIT](aves/LICENSE).
 - Modelos, texturas, animações e textos educativos próprios usam [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- As gravações usam CC BY 4.0 ou CC0. Consulte os [créditos de cada gravação](aves/CREDITOS.md#sons) e o [guia de licenças](aves/LICENSING.md) antes de redistribuir a coleção.
+- Os arquivos de áudio usam CC BY 4.0 ou CC0. Consulte os [créditos de cada gravação](aves/CREDITOS.md#sons) e o [guia de licenças](aves/LICENSING.md) antes de redistribuir a coleção.

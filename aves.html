@@ -22,17 +22,24 @@ dt{font-size:12px;color:var(--cinza)}dd{margin:0;font-size:19px;font-weight:350;
 @media(max-width:820px){header{top:12px;left:12px;right:12px}h1{display:none}header .grupo{width:100%}#abre{flex:1;overflow:hidden;text-overflow:ellipsis}#qual{top:70px;left:12px;right:12px;width:auto;max-height:calc(100dvh - 150px);padding:6px 16px 18px}
 #ficha{left:12px;right:12px;bottom:74px;width:auto;padding:16px 20px;border-radius:22px}#ficha h2{font-size:21px}#ficha p{display:none}dl{margin-top:11px;padding-top:11px;grid-template-columns:repeat(4,1fr)}dl div:nth-child(n+5){display:none}dd{font-size:16px}
 #acoes{left:12px;right:12px;bottom:12px}#acoes button{flex:1;padding:9px 4px}#detalhe{display:none}}
+#qual button{white-space:normal;max-width:100%}
+#ficha dl:has(>div:last-child:nth-child(3)){grid-template-columns:repeat(3,1fr)}
+@media(max-width:820px){#abre{min-width:0}#ficha h2{overflow-wrap:anywhere}}
 </style>
 <div id="palco"></div><div id="aviso" role="status">Carregando a ave…</div>
 <header><h1 class="cartao">Aves de Garuva</h1><div class="cartao grupo"><button id="volta" aria-label="Ave anterior">←</button><button id="abre" popovertarget="qual"></button><button id="segue" aria-label="Próxima ave">→</button></div></header>
 <div class="cartao" id="qual" popover aria-label="Escolher a ave"><h3>Nas árvores e nos fios</h3><div><button data-a="tie-preto">Tiê-preto</button><button data-a="bem-te-vi">Bem-te-vi</button><button data-a="saira-sete-cores">Saíra-sete-cores</button><button data-a="bentevizinho-de-penacho-vermelho">Bentevizinho-de-penacho-vermelho</button><button data-a="cambacica">Cambacica</button><button data-a="guaxe">Guaxe</button><button data-a="periquito-verde">Periquito-verde</button><button data-a="gaviao-carijo">Gavião-carijó</button><button data-a="corruira">Corruíra</button><button data-a="gralha-azul">Gralha-azul</button><button data-a="suiriri">Suiriri</button><button data-a="tie-sangue">Tiê-sangue</button><button data-a="sanhaco-cinzento">Sanhaço-cinzento</button><button data-a="tucano-de-bico-verde">Tucano-de-bico-verde</button></div><h3>No chão</h3><div><button data-a="canario-da-terra">Canário-da-terra</button><button data-a="quero-quero">Quero-quero</button><button data-a="urubu-preto">Urubu-preto</button><button data-a="sabia-laranjeira">Sabiá-laranjeira</button><button data-a="rolinha-roxa">Rolinha-roxa</button><button data-a="tico-tico">Tico-tico</button><button data-a="joao-de-barro">João-de-barro</button><button data-a="asa-branca">Asa-branca</button><button data-a="pardal">Pardal</button></div><h3>Na beira da água</h3><div><button data-a="lavadeira-mascarada">Lavadeira-mascarada</button><button data-a="garca-branca-grande">Garça-branca-grande</button></div>
-<nav style="display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:14px">
+<p id="creditoSom"></p><small>Registros e dias de observação em Garuva segundo o GBIF. A quantidade varia com o esforço de observação.</small><nav style="display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:14px">
 <a id="baixar" download>Baixar GLB</a><a href="https://github.com/jnferretti/atlantic-forest-birds-3d">GitHub</a>
 <a href="https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/CREDITOS.md">Créditos</a><a href="https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/LICENSING.md">Licenças</a></nav></div>
 <section class="cartao" id="ficha" aria-live="polite"><h2></h2><i></i><p></p><dl></dl></section>
 <div class="cartao grupo" id="detalhe" role="group" aria-label="Nível de detalhe"><span></span><button data-n="0">Perto</button><button data-n="1">Médio</button><button data-n="2">Longe</button></div>
 <div class="cartao grupo" id="acoes"><button id="canta">Cantar</button><button id="anda" aria-pressed="false" hidden>Andar</button><button id="plana" aria-pressed="false">Asas abertas</button><button id="voa" class="forte">Voar</button></div>
 <script type="module">
+import fontes from './aves/sons/fontes.json';
+import {incluirFichas} from './aves/fichas.js';
+import {portes} from './aves/ambientes.js';
+import {baixio,fundoNatural} from './aves/cena.js';
 import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {carregarAve} from './aves/index.js';import {ambiente,galho,chao} from './aves/cena.js';
 const FICHA={'bem-te-vi':{n:'Bem-te-vi',c:'Pitangus sulphuratus',t:'Canta o próprio nome. A coroa amarela fica quase escondida entre as penas pretas do alto da cabeça.',m:[['Asa','11,2 cm'],['Bico','2,9 cm'],['Cauda','8,5 cm'],['Peso','63 g'],['Tarso','2,6 cm'],['Registros aqui','56']]},
 'tucano-de-bico-verde':{n:'Tucano-de-bico-verde',c:'Ramphastos dicolorus',t:'Come os frutos da palmeira-juçara. Tem dois dedos para a frente e dois para trás, bons para agarrar galhos.',m:[['Asa','19,2 cm'],['Bico','10,4 cm'],['Cauda','18,1 cm'],['Peso','331 g'],['Tarso','4,6 cm'],['Registros aqui','21']]},
@@ -59,32 +66,64 @@ const FICHA={'bem-te-vi':{n:'Bem-te-vi',c:'Pitangus sulphuratus',t:'Canta o pró
 'gralha-azul':{n:'Gralha-azul',c:'Cyanocorax caeruleus',t:'Enterra pinhões e ajuda a plantar araucárias. Anda em grupos que conversam o tempo todo.',m:[['Asa', '19,6 cm'], ['Bico', '4,3 cm'], ['Cauda', '16,4 cm'], ['Peso', '272 g'], ['Tarso', '5,1 cm'], ['Registros aqui', '39']]},
 'guaxe':{n:'Guaxe',c:'Cacicus haemorrhous',t:'Tece ninhos compridos, pendurados lado a lado. O vermelho das costas aparece no voo.',m:[['Asa', '16,2 cm'], ['Bico', '3,4 cm'], ['Cauda', '10,1 cm'], ['Peso', '84 g'], ['Tarso', '3 cm'], ['Registros aqui', '42']]},
 'gaviao-carijo':{n:'Gavião-carijó',c:'Rupornis magnirostris',t:'O gavião mais visto nas cidades. Vigia do alto de um poste e grita ao voar.',m:[['Asa', '22,1 cm'], ['Bico', '2,6 cm'], ['Cauda', '15,9 cm'], ['Peso', '270 g'], ['Tarso', '6,2 cm'], ['Registros aqui', '40']]}};
-const PORTE={'canario-da-terra':0.59,'rolinha-roxa':0.74,'pardal':0.65,'tico-tico':0.65,'sabia-laranjeira':1.09,'joao-de-barro':0.83,'asa-branca':1.48,'urubu-preto':3.3,'lavadeira-mascarada':0.65,'tie-preto':0.78,'tie-sangue':0.83,'cambacica':0.50,'corruira':0.52,'sanhaco-cinzento':0.76,'periquito-verde':1.00,'bentevizinho-de-penacho-vermelho':0.76,'suiriri':0.93,'gralha-azul':1.70,'guaxe':1.17,'gaviao-carijo':1.57,'tucano-de-bico-verde':1.85,'saira-sete-cores':.68,'quero-quero':2.15,'garca-branca-grande':4.3},ALTO={'urubu-preto':.075,'gaviao-carijo':.05,'garca-branca-grande':.085};
+incluirFichas(FICHA,document.querySelector('#qual'));
+const PORTE={...Object.fromEntries(Object.entries(portes).map(([k,v])=>[k,v[0]])),'canario-da-terra':0.59,'rolinha-roxa':0.74,'pardal':0.65,'tico-tico':0.65,'sabia-laranjeira':1.09,'joao-de-barro':0.83,'asa-branca':1.48,'urubu-preto':3.3,'lavadeira-mascarada':0.65,'tie-preto':0.78,'tie-sangue':0.83,'cambacica':0.50,'corruira':0.52,'sanhaco-cinzento':0.76,'periquito-verde':1.00,'bentevizinho-de-penacho-vermelho':0.76,'suiriri':0.93,'gralha-azul':1.70,'guaxe':1.17,'gaviao-carijo':1.57,'tucano-de-bico-verde':1.85,'saira-sete-cores':.68,'quero-quero':2.15,'garca-branca-grande':4.3},ALTO={'garca-branca-pequena':.093,'garca-azul':.093,savacu:.08,guara:.093,tapicuru:.09,jacana:.08,'urubu-preto':.075,'gaviao-carijo':.05,'garca-branca-grande':.085};
 const $=s=>document.querySelector(s),P=new URLSearchParams(location.search),palco=$('#palco'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rend=new THREE.WebGLRenderer({antialias:true});rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFShadowMap;rend.toneMapping=THREE.NeutralToneMapping;rend.toneMappingExposure=.95;palco.append(rend.domElement);
 const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.01,60),luz=ambiente(rend,cena,{fundo:false});
-{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);g.addColorStop(0,'#f3efe6');g.addColorStop(.55,'#e3e4d3');g.addColorStop(1,'#cfd3bb');x.fillStyle=g;x.fillRect(0,0,512,512);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;cena.background=t;}
+const fundo=fundoNatural();
+let ambienteAtual=0;
+const urbano=new Set(['chupim','andorinha-grande','coleirinho','sabia-poca','pardal','bem-te-vi','tico-tico','joao-de-barro','quero-quero','canario-da-terra','rolinha-roxa']);
+const bosque=new Set(['sabia-coleira','pula-pula','saracura-do-mato','tangara','teque-teque']);
+const umidas=new Set(['garca-branca-pequena','garca-azul','savacu','guara','tapicuru','socozinho','jacana','garca-branca-grande']);
 const ctl=new OrbitControls(cam,palco);ctl.enableDamping=true;ctl.enablePan=false;ctl.maxPolarAngle=2.5;
-let ave,galhos=[],onde=0,vaga=0,som,plan=false,andando=false,esc=1;const alvo=new THREE.Vector3(),antes=new THREE.Vector3(),centro=()=>alvo.copy(ave.position).add(new THREE.Vector3(0,esc*(ALTO[ave.chave]||(plan?.075:.055)),0));
+let ave,galhos=[],onde=0,vaga=0,som,plan=false,andando=false,esc=1;const alvo=new THREE.Vector3(),antes=new THREE.Vector3(),centro=()=>alvo.set(ave.position.x,ave.position.y+esc*(ALTO[ave.chave]||(plan?.075:.055)),ave.position.z);
 const marca=(g,f)=>document.querySelectorAll(g+' button').forEach(b=>b.setAttribute('aria-pressed',f(b)));
-function mede(){const w=innerWidth,h=innerHeight;rend.setSize(w,h,false);cam.aspect=w/h;const estreito=w<820;cam.setViewOffset(w,h,estreito?0:-w*.07,estreito?h*.06:0,w,h);cam.updateProjectionMatrix();}
-function enquadra(){const d=esc*(innerWidth<820?1.45:.92);ctl.minDistance=esc*.22;ctl.maxDistance=esc*5;centro();ctl.target.copy(alvo);cam.position.copy(alvo).add(new THREE.Vector3(.80,.20,.58).normalize().multiplyScalar(d*(plan?1.35:1)));ctl.update();}
-let atual='bem-te-vi';async function troca(k){atual=k;const eu=++vaga;$('#aviso').hidden=false;marca('#qual',b=>b.dataset.a===k);const f=FICHA[k];$('#ficha h2').textContent=f.n.replace(/^(.{1,18})$/,s=>s.replaceAll('-','\u2011'));$('#abre').textContent=f.n;$('#ficha i').textContent=f.c;$('#ficha p').textContent=f.t;$('#ficha dl').innerHTML=f.m.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  try{const n=await carregarAve(k,{lod:0,base:new URL('./aves/modelos/',location.href).href});if(eu!==vaga)return n.descartar();if(ave)ave.descartar();galhos.forEach(g=>{g.removeFromParent();g.traverse(o=>o.geometry?.dispose());});ave=n;$('#baixar').href='./aves/modelos/'+k+'.glb';onde=0;plan=false;andando=false;$('#anda').hidden=!ave.clipes.andar;$('#anda').setAttribute('aria-pressed',false);$('#plana').setAttribute('aria-pressed',false);cena.add(ave);esc=PORTE[k]||1;
-    galhos=[0,1].map(i=>{if(!ave.dados.poleiro){const g=i?new THREE.Group():chao(Math.max(1,esc)*1.6,innerWidth<820?20000:45000);if(!i&&esc<1)g.scale.setScalar(esc);if(i)g.position.set(-.8*esc,0,.42*esc);cena.add(g);return g;}const g=galho(ave.dados.poleiro,ave.dados.poleiro*(i?60:80));g.position.set(i?-1.15*esc:0,i?.16*esc:0,i?.55*esc:0);cena.add(g);return g;});
-    som?.pause();som=new Audio(new URL(`./aves/sons/${k}.mp3`,location.href).href);som.preload='auto';detalhe(0);livre(true);antes.copy(ave.position);enquadra();$('#aviso').hidden=true;window.__pronto=true;history.replaceState(null,'','?ave='+k);
+function mede(){const w=innerWidth,h=innerHeight;rend.setSize(w,h,false);cam.aspect=w/h;cena.background=fundo(ambienteAtual,cam.aspect);const estreito=w<820;cam.setViewOffset(w,h,estreito?0:-w*.07,estreito?h*.06:0,w,h);cam.updateProjectionMatrix();}
+function enquadra(){const d=esc*(innerWidth<820?1.45:.77);ctl.minDistance=esc*.22;ctl.maxDistance=esc*5;centro();ctl.target.copy(alvo);cam.position.copy(alvo).add(new THREE.Vector3(.80,.20,.58).normalize().multiplyScalar(d*(plan?1.65:1)));ctl.update();}
+let atual='bem-te-vi';async function troca(k){som?.pause();$('#aviso').textContent='Carregando a ave…';atual=k;const eu=++vaga;$('#aviso').hidden=false;marca('#qual',b=>b.dataset.a===k);const f=FICHA[k];
+  const fonte=fontes[k],credito=$('#creditoSom');
+  credito.replaceChildren();
+  if(fonte){
+    const origem=document.createElement('a'),licenca=document.createElement('a');
+    origem.href=fonte.fonte;origem.textContent=fonte.autor;
+    licenca.href=fonte.termos;licenca.textContent=fonte.licenca;
+    if(fonte.sintetico)credito.append('Efeito sintético ilustrativo de ',origem,' · ',licenca);
+    else credito.append('Gravação de ',origem,' · ',licenca,' · ',fonte.edicao+'.');
+  }
+  $('#ficha h2').textContent=f.n.replace(/^(.{1,18})$/,s=>s.replaceAll('-','\u2011'));$('#abre').textContent=f.n;$('#ficha i').textContent=f.c+(fonte?.sintetico?' · Som simulado':'');$('#ficha p').textContent=f.t;$('#ficha dl').innerHTML=f.m.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  try{const n=await carregarAve(k,{lod:0,base:new URL('./aves/modelos/',location.href).href});if(eu!==vaga)return n.descartar();if(ave)ave.descartar();galhos.forEach(g=>{g.removeFromParent();g.traverse(o=>{o.geometry?.dispose();o.material?.dispose();o.dispose?.();});});ave=n;$('#baixar').href='./aves/modelos/'+k+'.glb';onde=0;plan=false;andando=false;$('#anda').hidden=!ave.clipes.andar;$('#anda').setAttribute('aria-pressed',false);$('#plana').setAttribute('aria-pressed',false);cena.add(ave);esc=PORTE[k]||1;
+    ave.vento=calmo?0:.85;
+    cena.fog=ave.dados.poleiro?null:new THREE.Fog(umidas.has(k)?0x8daba1:0x859265,1.07*esc,2.45*esc);
+    ambienteAtual=umidas.has(k)||k.startsWith('martim-')||k==='pula-pula-ribeirinho'?1:urbano.has(k)?2:bosque.has(k)?3:0;
+    cena.background=fundo(ambienteAtual,cam.aspect);
+    galhos=[0,1].map(i=>{if(!ave.dados.poleiro){const g=i?new THREE.Group():umidas.has(k)?baixio(esc):chao(Math.max(1,esc)*1.6,innerWidth<820?16000:30000,bosque.has(k));if(!i&&esc<1)g.scale.setScalar(esc);if(i)g.position.set(-.8*esc,0,.42*esc);cena.add(g);return g;}const g=galho(ave.dados.poleiro,ave.dados.poleiro*(i?60:80));g.position.set(i?-1.15*esc:0,i?.16*esc:0,i?.55*esc:0);cena.add(g);return g;});
+    som?.pause();som=new Audio(new URL(`./aves/sons/${k}.mp3`,location.href).href);som.preload='none';$('#canta').textContent=fonte?.sintetico?'Simular':'Cantar';detalhe(0);livre(true);antes.copy(ave.position);enquadra();$('#aviso').hidden=true;window.__pronto=true;history.replaceState(null,'','?ave='+k);
   }catch(e){if(eu===vaga)$('#aviso').textContent='Não consegui carregar esta ave. Recarregue a página.';console.error(e);}}
 function detalhe(n){ave.usarLod(n);marca('#detalhe',b=>+b.dataset.n===n);$('#detalhe span').textContent=(ave.triangulos).toLocaleString('pt-BR')+' triângulos';}
 const passeia=v=>{andando=v;$('#anda').setAttribute('aria-pressed',v);if(ave?.clipes.andar)ave.andar(v?ave.dados.passo:0);};
 const livre=v=>{$('#anda').disabled=!v||plan;$('#canta').disabled=!v||plan;$('#voa').disabled=!v||plan;$('#plana').disabled=!v;};
 $('#qual').onclick=e=>{const k=e.target.dataset?.a;if(!k)return;$('#qual').hidePopover();if(k!==ave?.chave)troca(k);};
 const ordem=[...document.querySelectorAll('#qual [data-a]')].map(b=>b.dataset.a),vizinha=s=>{const i=ordem.indexOf(atual);troca(ordem[(i+s+ordem.length)%ordem.length]);};$('#volta').onclick=()=>vizinha(-1);$('#segue').onclick=()=>vizinha(1);$('#detalhe').onclick=e=>{const n=e.target.dataset?.n;if(n&&ave)detalhe(+n);};
-$('#anda').onclick=()=>{if(ave)passeia(!andando);};
-$('#canta').onclick=()=>{if(!ave)return;passeia(false);ave.cantar();som.currentTime=0;som.play().catch(()=>{});};
-$('#plana').onclick=()=>{if(!ave)return;passeia(false);plan=!plan;$('#plana').setAttribute('aria-pressed',plan);ave.tocar(plan?'planeio':'repouso',.45);galhos.forEach(g=>g.visible=!plan);livre(true);};
-$('#voa').onclick=async()=>{if(!ave)return;passeia(false);const a=ave;livre(false);onde=1-onde;await a.voarPara(galhos[onde].position.clone(),{rumo:onde?.5:0});if(a===ave)livre(true);};
+$('#anda').onclick=()=>{if(ave){som?.pause();passeia(!andando);}};
+$('#canta').onclick=async()=>{
+  if(!ave||!som)return;
+  const faixa=som,a=ave;
+  passeia(false);
+  faixa.currentTime=0;
+  try{
+    await faixa.play();
+    if(faixa===som&&!faixa.paused&&!a.voo&&!plan){a.cantar();$('#canta').textContent=fontes[a.chave]?.sintetico?'Simular':'Cantar';}
+  }catch(e){
+    if(faixa===som&&e.name!=='AbortError')$('#canta').textContent='Tentar ouvir';
+  }
+};
+$('#plana').onclick=()=>{if(!ave)return;som?.pause();passeia(false);plan=!plan;$('#plana').setAttribute('aria-pressed',plan);ave.tocar(plan?'planeio':'repouso',.45);galhos.forEach(g=>g.visible=!plan);livre(true);};
+$('#voa').onclick=async()=>{if(!ave)return;som?.pause();passeia(false);const a=ave;livre(false);onde=1-onde;await a.voarPara(galhos[onde].position.clone(),{rumo:onde?.5:0});if(a===ave)livre(true);};
 addEventListener('resize',mede);mede();
-let t0=performance.now();rend.setAnimationLoop(t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(!ave)return;if(andando)ave.rotation.y+=dt*ave.vel/(.42*esc);ave.atualizar(calmo&&!ave.voo&&ave.atual===ave.clipes.repouso?0:dt);
-  const d=ave.position.clone().sub(antes);cam.position.add(d);ctl.target.add(d);antes.copy(ave.position);const y=ctl.target.y;centro();cam.position.y+=(alvo.y-y)*.1;ctl.target.y+=(alvo.y-y)*.1;ctl.update();luz.enquadra(.24*esc,ctl.target);rend.render(cena,cam);});
+let t0=performance.now();rend.setAnimationLoop(t=>{const dt=Math.min(.05,(t-t0)/1000);t0=t;if(!ave)return;if(som&&!som.paused&&ave.atual===ave.clipes.canto)ave.atual.time=Math.max(0,som.currentTime-dt);
+  if(andando)ave.rotation.y+=dt*ave.vel/(.42*esc);ave.atualizar(calmo&&!ave.voo&&ave.atual===ave.clipes.repouso?0:dt);
+  if(!calmo&&galhos[0]?.userData.tempo)galhos[0].userData.tempo.value=t*.001;
+  const d=alvo.copy(ave.position).sub(antes);cam.position.add(d);ctl.target.add(d);antes.copy(ave.position);const y=ctl.target.y;centro();cam.position.y+=(alvo.y-y)*.1;ctl.target.y+=(alvo.y-y)*.1;ctl.update();luz.enquadra(.24*esc,ctl.target);rend.render(cena,cam);});
 window.P3={get ave(){return ave},cam,ctl,rend};troca(Object.hasOwn(FICHA,P.get('ave'))?P.get('ave'):'bem-te-vi');
 </script></html>

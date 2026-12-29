@@ -1,4 +1,4 @@
-"""Revisa o índice Git ou prepara arquivos individuais do jogo sem aplicá-los."""
+"""Revisa o índice Git ou prepara arquivos individuais de outra pasta sem aplicá-los."""
 import argparse
 import re
 import subprocess
@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = re.compile(r'aves/(?:(?:especies|gerador)/[a-z0-9-]+\.mjs|modelos/[a-z0-9-]+\.glb|sons/(?:[a-z0-9-]+\.mp3|silabas\.json)|index\.js|cena\.js|aves\.test\.mjs)')
-OTHER = re.compile(r'(?:README\.md|\.gitignore|package(?:-lock)?\.json|aves\.html|build\.mjs|tools/revisar\.py|docs/aves/(?:README\.md|inventario\.py|garuva\.csv)|aves/(?:blender/[a-z0-9-]+\.blend|LICENSE(?:-(?:three|meshoptimizer)\.txt)?|(?:README|CREDITOS|LICENSING)\.md|bancada\.html|fotos\.mjs|conferir_blender\.py))')
+OTHER = re.compile(r'(?:README\.md|\.gitignore|package(?:-lock)?\.json|aves\.html|build\.mjs|tools/revisar\.py|docs/aves/(?:README\.md|inventario\.py|garuva\.csv)|aves/(?:ambientes\.js|fichas\.js|fundos\.webp|sons/fontes\.json|blender/[a-z0-9-]+\.blend|LICENSE(?:-(?:three|meshoptimizer)\.txt)?|(?:README|CREDITOS|LICENSING)\.md|bancada\.html|fotos\.mjs|conferir_blender\.py))')
 PRIVATE = re.compile(rb'/(?:Users|home)/[\w.-]+/|[A-Z]:\\Users\\|[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?://[^/\s]+:[^/\s]+@', re.I)
 
 
@@ -67,12 +67,12 @@ def prepare(source, names):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--jogo', type=Path)
+    parser.add_argument('--origem', type=Path)
     parser.add_argument('arquivos', nargs='*')
     args = parser.parse_args()
-    if bool(args.jogo) != bool(args.arquivos):
-        parser.error('Use --jogo com arquivos explícitos ou nenhum argumento para revisar o índice')
-    if args.jogo:
-        prepare(args.jogo, args.arquivos)
+    if bool(args.origem) != bool(args.arquivos):
+        parser.error('Use --origem com arquivos explícitos ou nenhum argumento para revisar o índice')
+    if args.origem:
+        prepare(args.origem, args.arquivos)
     else:
         review_index()

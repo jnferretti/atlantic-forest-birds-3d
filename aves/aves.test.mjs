@@ -24,12 +24,42 @@ const M={'bem-te-vi':{asa:.1119,cauda:.0848,dedosTras:1,ret:12},'tucano-de-bico-
   'urubu-preto':{asa:0.4100,cauda:0.1800,dedosTras:1,ret:12}};
 const ANDA={'quero-quero':.08,'garca-branca-grande':.08,'asa-branca':.08,'canario-da-terra':.08,'joao-de-barro':.08,'lavadeira-mascarada':.08,'pardal':.08,'rolinha-roxa':.08,'sabia-laranjeira':.08,'tico-tico':.08,'urubu-preto':.08}; // folga por quadro, em relação à velocidade: 8% são uns 0,2 mm de arredondamento
 const PULA=['canario-da-terra', 'pardal', 'sabia-laranjeira', 'tico-tico']; // andam aos pulos, com os dois pés juntos no ar
+// Valores de projeto em milímetros para os perfis estimados.
+const medidas={
+  'garca-branca-pequena':[250,90], 'garca-azul':[260,95], savacu:[290,110], guara:[294,104],
+  socozinho:[175,63], 'martim-pescador-grande':[191,116], 'martim-pescador-verde':[128,81],
+  'martim-pescador-pequeno':[81,56], 'pula-pula-ribeirinho':[64,56], tapicuru:[244,88],
+  jacana:[141,44], 'saracura-do-mato':[176,73], coleirinho:[55,44], chupim:[111,86],
+  'sabia-poca':[111,92], 'andorinha-grande':[142,77], tangara:[67,65], araponga:[158,94],
+  'saira-militar':[67,49], 'sabia-coleira':[109,87], 'sai-azul':[61,43],
+  'gaturamo-verdadeiro':[62,34], 'teque-teque':[44,32], 'pula-pula':[56,52]
+};
+for(const [k,[asa,cauda]] of Object.entries(medidas))M[k]={asa:asa/1000,cauda:cauda/1000,dedosTras:1,ret:12};
+for(const k of ['garca-branca-pequena','garca-azul','savacu','guara','socozinho','pula-pula-ribeirinho',
+  'tapicuru','jacana','saracura-do-mato','chupim','sabia-poca','sabia-coleira'])ANDA[k]=.08;
+PULA.push('sabia-poca','sabia-coleira');
+
+test('catálogo sem duplicatas e expansão com registros municipais',async()=>{
+  const {especies}=await import('./index.js');
+  const {portes}=await import('./ambientes.js');
+  assert.deepEqual([...especies].sort(),Object.keys(M).sort());
+  assert.deepEqual(Object.keys(medidas).sort(),Object.keys(portes).sort());
+  const csv=readFileSync(new URL('../docs/aves/garuva.csv',import.meta.url),'utf8');
+  const nomes=new Set();
+  for(const k of especies){
+    const {cientifico,nome}=ler(k).J.nodes.at(-1).extras;
+    assert.equal(nome,k);
+    assert.ok(!nomes.has(cientifico),cientifico);
+    nomes.add(cientifico);
+    if(k in medidas)assert.ok(csv.includes('\n'+cientifico+','),cientifico);
+  }
+});
 for(const[k,m]of Object.entries(M)){const{b,J,ac}=ler(k),nome=n=>J.nodes.findIndex(x=>x.name===n);
   // caixa dos vértices ligados a um osso no nível 0
   const pts=osso=>{const id=J.skins[0].joints.indexOf(nome(osso)),r=[];for(const p of J.meshes[0].primitives){const P=ac(p.attributes.POSITION).v,Jn=ac(p.attributes.JOINTS_0).v,W=ac(p.attributes.WEIGHTS_0).v;for(let i=0;i<P.length/3;i++)if(Jn[i*4]===id&&W[i*4]>250)r.push([P[i*3],P[i*3+1],P[i*3+2]]);}return r;};
   test(k+': tamanho do arquivo, níveis e movimentos',()=>{assert.ok(b.length<6e6,'passou de 6 MB');const t=J.nodes.at(-1).extras.tri;assert.ok(t[0]<=85000&&t[1]<=13000&&t[2]<=2000,t.join());assert.deepEqual(J.animations.map(a=>a.name).sort(),['canto','decolagem','planeio','pouso','repouso','voo',...(k in ANDA?['andar','comer']:[])].sort());});
-  test(k+': cauda com a medida real',()=>{let d=0;for(let i=1;i<=m.ret;i++){const p=pts('r'+i);for(const a of p)for(const c of p)d=Math.max(d,Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2]));}assert.ok(Math.abs(d/m.cauda-1)<.06,`${d} contra ${m.cauda}`);assert.equal(J.nodes.filter(n=>/^r\d+$/.test(n.name)).length,m.ret);});
-  test(k+': asa dobrada, do punho à ponta, com a medida real',()=>{const w=J.nodes.map(()=>null),pos=(i,p)=>{const t=J.nodes[i].translation||[0,0,0];w[i]=t.map((v,j)=>v+p[j]);for(const c of J.nodes[i].children||[])pos(c,w[i]);};pos(0,[0,0,0]);const o=w[nome('mao_e')];let d=0;for(let i=1;i<=10;i++)for(const p of pts('p'+i+'_e'))d=Math.max(d,Math.hypot(p[0]-o[0],p[1]-o[1],p[2]-o[2]));assert.ok(Math.abs(d/m.asa-1)<.07,`${d} contra ${m.asa}`);});
+  test(k+': cauda com a medida de projeto',()=>{let d=0;for(let i=1;i<=m.ret;i++){const p=pts('r'+i);for(const a of p)for(const c of p)d=Math.max(d,Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2]));}assert.ok(Math.abs(d/m.cauda-1)<.06,`${d} contra ${m.cauda}`);assert.equal(J.nodes.filter(n=>/^r\d+$/.test(n.name)).length,m.ret);});
+  test(k+': asa dobrada, do punho à ponta, com a medida de projeto',()=>{const w=J.nodes.map(()=>null),pos=(i,p)=>{const t=J.nodes[i].translation||[0,0,0];w[i]=t.map((v,j)=>v+p[j]);for(const c of J.nodes[i].children||[])pos(c,w[i]);};pos(0,[0,0,0]);const o=w[nome('mao_e')];let d=0;for(let i=1;i<=10;i++)for(const p of pts('p'+i+'_e'))d=Math.max(d,Math.hypot(p[0]-o[0],p[1]-o[1],p[2]-o[2]));assert.ok(Math.abs(d/m.asa-1)<.07,`${d} contra ${m.asa}`);});
   test(k+': dedos no poleiro e simetria',()=>{assert.equal(J.nodes.filter(n=>/^dedo\d_1_e$/.test(n.name)).length,4);const a=pts('tarso_e'),c=pts('tarso_d'),mx=v=>Math.max(...v.map(p=>Math.abs(p[0])));assert.ok(a.length&&Math.abs(mx(a)-mx(c))<1e-5);});
   if(k in ANDA)test(k+': andando, o pé de apoio fica parado no chão',()=>{
     const A=J.animations.find(a=>a.name==='andar'),passo=J.nodes.at(-1).extras.passo,pai=J.nodes.map(()=>-1);J.nodes.forEach((n,i)=>n.children?.forEach(c=>pai[c]=i));
@@ -57,5 +87,26 @@ test('o nível intermediário reserva espaço para as listras sem sobrescrever c
     assert.equal(typeof ave.desenho,'function');
     assert.ok(!ave.cerdas);
     assert.ok(nome==='tico-tico'?ave.desenho(11,1.5):ave.desenho(5,2));
+  }
+});
+
+test('todas as espécies têm áudio creditado e os novos clipes acompanham o trecho',async()=>{
+  const arquivo=nome=>readFileSync(new URL(nome,import.meta.url));
+  const fontes=JSON.parse(arquivo('sons/fontes.json'));
+  const silabas=JSON.parse(arquivo('sons/silabas.json'));
+  const creditos=arquivo('CREDITOS.md').toString();
+  for(const k of Object.keys(M)){
+    const mp3=arquivo('sons/'+k+'.mp3');
+    assert.ok(mp3.length>1024&&creditos.includes('sons/'+k+'.mp3'),k);
+    assert.ok(fontes[k]?.comercial && ['CC BY 4.0','CC0 1.0'].includes(fontes[k].licenca),k);
+    assert.equal(!!fontes[k].sintetico,['guara','tapicuru','sai-azul','saira-militar'].includes(k),k);
+    if(!(k in medidas))continue;
+    assert.ok(fontes[k].autor&&fontes[k].fonte&&fontes[k].licenca,k);
+    const {dur,s}=silabas[k];
+    assert.ok(s.length&&s.every(([a,b,q])=>a>=0&&a<b&&b<=dur&&q>0&&q<=1),k);
+    const {J}=ler(k);
+    const canto=J.animations.find(a=>a.name==='canto');
+    const fim=Math.max(...canto.samplers.map(s=>J.accessors[s.input].max[0]));
+    assert.ok(Math.abs(fim-dur)<.03,k+' '+fim+' / '+dur);
   }
 });

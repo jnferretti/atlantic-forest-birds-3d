@@ -159,7 +159,9 @@ export function construir(E){
     // ---- olhos
     for(const l of[1,-1]){const s=l>0?'_e':'_d',{p:c,n}=olho(l),r=O.r,qz=new Q().setFromUnitVectors(new V(0,0,1),n);
       const nr=[1.0],an=[0,.5*O.pupila,O.pupila,O.pupila,O.pupila+.06,(O.pupila+O.iris)/2,O.iris-.08,O.iris,O.iris,1.35,1.75],co=[O.cPup,O.cPup,O.cPup,O.cIris1,O.cIris1,O.cIris2,O.cIris2,O.cAnel,O.cEscl,O.cEscl,O.cEscl],rad=[32,14,6][nv],b0=mo.p.length/3;
-      an.forEach((a,i)=>{for(let k=0;k<=rad;k++){const f=k/rad*2*PI,d=new V(Math.sin(a)*Math.cos(f),Math.sin(a)*Math.sin(f),Math.cos(a)).applyQuaternion(qz),risco=(i>3&&i<7)?.8+.4*H(k%rad,i>4?3:5):1;mo.v(c.clone().addScaledVector(d,r*(1+.05*Math.max(0,1-a/O.iris))),d,uvc(CEL.liso,.5,.5),co[i].map(v=>v*risco),[[ix['olho'+s],1]]);}});
+      an.forEach((a,i)=>{for(let k=0;k<=rad;k++){const f=k/rad*2*PI,d=new V(Math.sin(a)*Math.cos(f),Math.sin(a)*Math.sin(f),Math.cos(a)).applyQuaternion(qz),risco=(i>3&&i<7)?.8+.4*H(k%rad,i>4?3:5):1;
+        // Fibras radiais da íris e limbo mais escuro, sem vértices extras.
+        const iris=E.detalheNatural&&i>=3&&i<=7?(.8+.4*H(k%rad,12))*(i===7?.55:i===3?.7:1):1;mo.v(c.clone().addScaledVector(d,r*(1+.05*Math.max(0,1-a/O.iris))),d,uvc(CEL.liso,.5,.5),co[i].map(v=>v*risco*iris),[[ix['olho'+s],1]]);}});
       for(let i=0;i<an.length-1;i++)for(let k=0;k<rad;k++){const a=b0+i*(rad+1)+k,d=a+rad+1;mo.i.push(a,d,a+1,a+1,d,d+1);}
       if(nv<2){// anel de pele: duas voltas, enrugado
         const abR=O.anelR,nA2=[28,14][nv];pele.grade(nv?3:8,nA2,(u,v)=>{const f=v*2*PI,rr=r*lerp(O.abre||.8,abR,u),z=r*(Math.sqrt(Math.max(.02,1-Math.min(.98,(O.abre||.8)**2)))*1.0+.16*Math.sin(u*PI)-lerp(0,O.anelFundo,u**1.4)),y=Math.sin(f)*(O.achata||.94),d=new V(Math.cos(f)*rr,y*rr,z).applyQuaternion(qz),nn=new V(Math.cos(f)*(u-.45)*1.7,y*(u-.45)*1.7,1).applyQuaternion(qz);pele.v(c.clone().add(d),nn,uvc(CEL.ruga,.2+.3*rr/r/abR*Math.cos(f)+.3,.5+.3*rr/r/abR*Math.sin(f)),u<.18?O.cBorda:mix(O.cBorda,O.cAnelPele,sm(.15,.4,u)),[[ix.cabeca,1]]);},false);

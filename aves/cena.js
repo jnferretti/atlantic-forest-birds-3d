@@ -5,7 +5,7 @@ export function ambiente(rend,cena,{fundo=true}={}){
     void main(){vec3 v=normalize(d);float y=v.y;vec3 c=mix(vec3(.30,.36,.20),vec3(.62,.70,.50),smoothstep(-.25,.25,y));c=mix(c,vec3(1.05,1.16,1.30),smoothstep(.12,.55,y));c=mix(c,vec3(.16,.13,.09),smoothstep(-.1,-.7,y));
     float m=n(v*5.)*.6+n(v*11.)*.4;c*=mix(1.,.45+1.1*m,smoothstep(.5,.1,abs(y-.05)));vec3 L=normalize(vec3(.55,.72,.62));c+=vec3(9.,8.2,6.8)*pow(max(dot(v,L),0.),60.);c+=vec3(1.1,1.2,1.4)*pow(max(dot(v,normalize(vec3(-.8,.35,-.5))),0.),10.);gl_FragColor=vec4(c,1.);}`}));s.add(ceu);
   const pm=new THREE.PMREMGenerator(rend),env=pm.fromScene(s,.02).texture;cena.environment=env;cena.environmentIntensity=.85;if(fundo)cena.background=new THREE.Color(0xb9c4a8);
-  const sol=new THREE.DirectionalLight(0xfff0d8,2.9);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.radius=3;sol.shadow.bias=-.0004;sol.shadow.normalBias=.0025;cena.add(sol,sol.target);
+  const sol=new THREE.DirectionalLight(0xfff0d8,2.9);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.radius=3;sol.shadow.bias=-.0004;sol.shadow.normalBias=.0012;cena.add(sol,sol.target);
   const contra=new THREE.DirectionalLight(0xcfe0ff,1.1);contra.position.set(-.6,.5,-.8);cena.add(contra);
   return{sol,contra,env,enquadra(r,p=new THREE.Vector3(0,.05,0)){sol.target.position.copy(p);sol.position.copy(p).add(new THREE.Vector3(.55,.85,.62).multiplyScalar(r*4));const c=sol.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=r;c.far=r*8;c.updateProjectionMatrix();}};
 }
@@ -19,10 +19,71 @@ export function galho(r,comp=r*46){ // eixo X, topo em y=0 no trecho onde a ave 
   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,side:THREE.DoubleSide}));m.castShadow=m.receiveShadow=true;m.rotation.y=.12*0;return m;
 }
 // chão de gramado baixo para aves que andam no campo; topo da terra em y=0
-export function chao(raio=1.1,n=15000){
-  const g=new THREE.Group(),terra=new THREE.Mesh(new THREE.CircleGeometry(raio,64).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:0x4a5426,roughness:1}));terra.receiveShadow=true;g.add(terra);
+export function chao(raio=1.1,n=15000,mata=false){
+  const g=new THREE.Group(),terra=new THREE.Mesh(new THREE.CircleGeometry(raio,64).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:mata?0x58402a:0x475022,roughness:1}));terra.receiveShadow=true;g.add(terra);
+  terra.material.onBeforeCompile=s=>{
+    s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      vec2 solo=(vec4(-vViewPosition,1.)*viewMatrix).xz+cameraPosition.xz;
+      float mancha=sin(41.*solo.x+sin(79.*solo.y))*cos(33.*solo.y-15.*solo.x);
+      float grao=fract(sin(dot(floor(solo*800.),vec2(41.3,127.1)))*4358.3);
+      diffuseColor.rgb*=.85+.27*mancha+.28*(grao-.5)+.15*sin(197.*solo.y+sin(153.*solo.x));
+    `);
+  };
   const f=new THREE.BufferGeometry();f.setAttribute('position',new THREE.Float32BufferAttribute([-.0016,0,0,.0016,0,0,-.0011,.016,.003,.0011,.016,.003,0,.030,.012],3));f.setAttribute('normal',new THREE.Float32BufferAttribute([0,.8,.6,0,.8,.6,0,.9,.4,0,.9,.4,0,1,.2],3));f.setIndex([0,1,2,2,1,3,2,3,4]);
-  const m=new THREE.InstancedMesh(f,new THREE.MeshStandardMaterial({roughness:.8,side:THREE.DoubleSide}),n),o=new THREE.Object3D(),c=new THREE.Color();let q=7;const r=()=>(q=q*16807%2147483647)/2147483647;
-  for(let i=0;i<n;i++){const d=Math.sqrt(r())*raio,a=r()*6.283,e=.45+.75*r();o.position.set(Math.sin(a)*d,0,Math.cos(a)*d);o.rotation.set((r()-.5)*.7,r()*6.283,(r()-.5)*.7);o.scale.set(1,e*Math.min(1,.45+d*2.2),1);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.setHSL(.19+.06*r(),.42+.2*r(),.20+.16*r()));}
+  const m=new THREE.InstancedMesh(f,new THREE.MeshStandardMaterial({roughness:1,side:THREE.DoubleSide}),n),o=new THREE.Object3D(),c=new THREE.Color();let q=7;const r=()=>(q=q*16807%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const d=Math.pow(r(),.84)*raio,a=r()*6.283,e=.45+.75*r();o.position.set(Math.sin(a)*d,0,Math.cos(a)*d);o.rotation.set((r()-.5)*.7,r()*6.283,(r()-.5)*.7);o.scale.set(1,e*Math.min(.64,.22+d*.85),1);o.updateMatrix();m.setMatrixAt(i,o.matrix);m.setColorAt(i,c.setHSL((mata?.065:.18)+.07*r(),.36+.17*r(),.055+.095*r()));}
+  // A raiz permanece imóvel. Uma mesma rajada percorre as instâncias.
+  const tempo=g.userData.tempo={value:0};
+  m.material.onBeforeCompile=s=>{
+    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>',`
+      #include <normal_fragment_begin>
+      if(!gl_FrontFacing)normal=-normal;
+    `);
+    s.uniforms.tempo=tempo;
+    s.vertexShader='uniform float tempo;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+      #include <begin_vertex>
+      vec2 p=instanceMatrix[3].xz;
+      float vento=sin(11.*p.x+5.*p.y-tempo*2.)+.35*sin(22.*p.y+tempo*3.);
+      transformed.x+=position.y*position.y*vento*6.;
+    `);
+  };
   m.receiveShadow=true;g.add(m);return g;
+}
+
+// Quatro ambientes em uma única textura. A margem evita sangramento nos mipmaps.
+export function fundoNatural(){
+  const atlas=new THREE.TextureLoader().load(new URL('./fundos.webp',import.meta.url).href);
+  atlas.colorSpace=THREE.SRGBColorSpace;
+  return (indice,aspecto)=>{
+    const w=.488*Math.min(1,aspecto),h=.488*Math.min(1,1/aspecto);
+    atlas.repeat.set(w,h);
+    atlas.offset.set(.25+.5*(indice%2)-w/2,.75-.5*Math.floor(indice/2)-h/2);
+    return atlas;
+  };
+}
+
+// Lâmina rasa com ondulações nas normais e sombras dos pés.
+export function baixio(esc){
+  const tempo={value:0};
+  const m=new THREE.MeshStandardMaterial({color:0x31351b,roughness:.37,transparent:true,opacity:.8,depthWrite:false});
+  m.onBeforeCompile=s=>{
+    s.uniforms.tempo=tempo;
+    s.uniforms.escala={value:esc};
+    s.fragmentShader='uniform float escala;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`
+      diffuseColor.a*=1.-smoothstep(.82,1.28,length(vViewPosition)/escala);
+      #include <opaque_fragment>
+    `);
+    s.fragmentShader='uniform float tempo;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>',`
+      #include <normal_fragment_maps>
+      vec2 p=(vec4(-vViewPosition,1.)*viewMatrix).xz;
+      p+=.024*sin(p.yx*8.+tempo*.41)+.011*cos(p*19.+tempo*.62);
+      vec2 ondas=vec2(sin(53.*p.x+14.*p.y+tempo*1.4),cos(81.*p.y+23.*p.x-tempo*1.8));
+      ondas+=.38*sin(142.*p.yx+24.*p.xy+tempo);
+      normal=normalize(normal+mat3(viewMatrix)*vec3(ondas.x,0.,ondas.y)*.063);
+    `);
+  };
+  const agua=new THREE.Mesh(new THREE.CircleGeometry(6*esc,80).rotateX(-Math.PI/2),m);
+  agua.position.y=.002*esc;agua.receiveShadow=true;agua.userData.tempo=tempo;
+  return agua;
 }

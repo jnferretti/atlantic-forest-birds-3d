@@ -6,6 +6,8 @@
 
 Use a chave da tabela para carregar uma ave ou encontrar seu arquivo em [modelos](modelos/). A coluna de registros indica quantas ocorrências constam no [inventário de Garuva](../docs/aves/README.md). O total varia com o esforço de observação.
 
+As 24 espécies agrupadas por [ambiente](ambientes.js) têm perfis autorais, medidas aproximadas e ritmos estimados. Os ambientes ilustram possíveis cenários de observação. Todas as aves têm animação de canto. Para o guará, o tapicuru, a saíra-militar e o saí-azul, os sons são efeitos sintéticos ilustrativos. O campo `sintetico` em [fontes.json](sons/fontes.json) identifica esses quatro arquivos.
+
 | Ave | Nome científico | Chave | Registros em Garuva | Pousa |
 |---|---|---|---|---|
 | Canário-da-terra | *Sicalis flaveola* | `canario-da-terra` | 58 | no chão |
@@ -33,6 +35,30 @@ Use a chave da tabela para carregar uma ave ou encontrar seu arquivo em [modelos
 | Garça-branca-grande | *Ardea alba* | `garca-branca-grande` | 22 | no chão |
 | Tucano-de-bico-verde | *Ramphastos dicolorus* | `tucano-de-bico-verde` | 21 | no galho |
 | Pardal | *Passer domesticus* | `pardal` | 20 | no chão |
+| Garça-branca-pequena | *Egretta thula* | `garca-branca-pequena` | 18 | no chão |
+| Garça-azul | *Egretta caerulea* | `garca-azul` | 2 | no chão |
+| Savacu | *Nycticorax nycticorax* | `savacu` | 3 | no chão |
+| Guará | *Eudocimus ruber* | `guara` | 2 | no chão |
+| Socozinho | *Butorides striata* | `socozinho` | 11 | no chão |
+| Martim-pescador-grande | *Megaceryle torquata* | `martim-pescador-grande` | 11 | no galho |
+| Martim-pescador-verde | *Chloroceryle amazona* | `martim-pescador-verde` | 3 | no galho |
+| Martim-pescador-pequeno | *Chloroceryle americana* | `martim-pescador-pequeno` | 1 | no galho |
+| Pula-pula-ribeirinho | *Myiothlypis rivularis* | `pula-pula-ribeirinho` | 52 | no chão |
+| Tapicuru | *Phimosus infuscatus* | `tapicuru` | 31 | no chão |
+| Jaçanã | *Jacana jacana* | `jacana` | 10 | no chão |
+| Saracura-do-mato | *Aramides saracura* | `saracura-do-mato` | 27 | no chão |
+| Coleirinho | *Sporophila caerulescens* | `coleirinho` | 31 | no galho |
+| Chupim | *Molothrus bonariensis* | `chupim` | 28 | no chão |
+| Sabiá-poca | *Turdus amaurochalinus* | `sabia-poca` | 28 | no chão |
+| Andorinha-doméstica-grande | *Progne chalybea* | `andorinha-grande` | 22 | no galho |
+| Tangará | *Chiroxiphia caudata* | `tangara` | 37 | no galho |
+| Araponga | *Procnias nudicollis* | `araponga` | 27 | no galho |
+| Saíra-militar | *Tangara cyanocephala* | `saira-militar` | 44 | no galho |
+| Sabiá-coleira | *Turdus albicollis* | `sabia-coleira` | 35 | no chão |
+| Saí-azul | *Dacnis cayana* | `sai-azul` | 30 | no galho |
+| Gaturamo-verdadeiro | *Euphonia violacea* | `gaturamo-verdadeiro` | 38 | no galho |
+| Teque-teque | *Todirostrum poliocephalum* | `teque-teque` | 44 | no galho |
+| Pula-pula | *Basileuterus culicivorus* | `pula-pula` | 53 | no galho |
 
 ## Estrutura dos modelos
 
@@ -63,10 +89,12 @@ renderer.setAnimationLoop(agora => {
 Se a cena já tem um ciclo de renderização, adicione apenas `ave.atualizar(dt, camera)` antes de desenhar cada quadro. Informe o tempo em segundos.
 
 - **Detalhe.** A câmera permite escolher o nível automaticamente pela distância. Para fixar um nível, passe `lod: 0`, `1` ou `2` nas opções de carregamento, do mais detalhado ao mais leve.
-- **Canto.** `ave.cantar()` anima o bico e emite o evento `canto`. Para ouvir a gravação, reproduza o MP3 correspondente de [sons](sons/) ao receber o evento.
+- **Canto.** `ave.cantar()` anima o bico e emite o evento `canto`. Para ouvir o áudio, reproduza o MP3 correspondente de [sons](sons/) ao receber o evento.
 - **Voo.** `ave.voarPara(destino)` recebe um `THREE.Vector3`. Continue atualizando a ave durante o voo. A promessa se resolve quando ela pousa ou quando você interrompe o voo.
 - **Chão.** Para espécies que andam, use `ave.andar(0.3)` para avançar a 0,3 m/s, `ave.andar(0)` para parar e `ave.comer()` para bicar.
 - **Bandos.** `ave.irma()` cria outra ave que compartilha geometria e texturas. Descarte as cópias antes de chamar `ave.descartar()` na original.
+
+Use `ave.vento = 0.8` para fazer as penas da cauda oscilarem durante o repouso. O valor vai de zero a um. O efeito é desligado no nível distante. A galeria respeita a preferência por movimento reduzido. O cache de transferência guarda até quatro arquivos.
 
 ## Geração e testes
 
@@ -77,8 +105,10 @@ Execute os comandos na raiz do repositório.
 - `python3 aves/conferir_blender.py --so-conferir` valida os modelos com `bpy` 4.5. Para gerar um arquivo editável, use `python3 aves/conferir_blender.py bem-te-vi`. Isso substitui o arquivo da espécie em [blender](blender/).
 - Com a galeria local em execução, Chrome e ImageMagick instalados, use `node aves/fotos.mjs saida.png '[{"a":"bem-te-vi","cam":[0.9,0.12,0.1,0,0.045,0],"fov":18}]'` para gerar uma imagem.
 
+Para recriar os quatro efeitos sintéticos, execute `node aves/gerador/efeitos.mjs` com FFmpeg instalado. Para gerar uma versão compacta de um modelo, use `node aves/gerador/gerar.mjs bem-te-vi --compacto` com ImageMagick e gltfpack. O resultado fica em `public/compactos/`.
+
 Para modelar outra espécie, consulte o exemplo do [sabiá-laranjeira](especies/sabia-laranjeira.mjs) e o [molde](gerador/molde.mjs). O perfil usa 16 pontos no dorso e 16 no ventre. Para as espécies com gravação, [silabas.json](sons/silabas.json) contém os tempos usados na animação do bico.
 
 ## Fontes e limites
 
-As medidas de asa, cauda, bico e tarso das 25 espécies com gravação vêm do [AVONET](https://doi.org/10.1111/ele.13898). As referências fotográficas orientaram as estimativas de largura do corpo, curvatura do bico e cor da plumagem. Os modelos representam adultos e não cobrem todas as variações de sexo, idade ou muda. Os movimentos são aproximações artísticas. Consulte os [créditos](CREDITOS.md) para conhecer as fontes.
+As medidas de asa, cauda, bico e tarso das 25 espécies iniciais vêm do [AVONET](https://doi.org/10.1111/ele.13898). As referências fotográficas orientaram as estimativas de largura do corpo, curvatura do bico e cor da plumagem. Os modelos representam adultos e não cobrem todas as variações de sexo, idade ou muda. Os movimentos são aproximações artísticas. Consulte os [créditos](CREDITOS.md) para conhecer as fontes.
