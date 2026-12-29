@@ -1,28 +1,38 @@
 # Aves da Mata Atlântica em 3D
 
-[Explorar as 25 aves](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Baixar modelos GLB](aves/modelos/) · [Ver espécies e API](aves/README.md) · [Créditos](aves/CREDITOS.md)
+[Explorar a galeria](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Ver as 25 espécies](aves/README.md#espécies) · [Baixar modelos GLB](aves/modelos/) · [Consultar créditos](aves/CREDITOS.md)
 
-Coleção independente de Garuva, Santa Catarina, para Three.js e Blender. Abra o seletor de espécies na galeria para baixar a ave exibida. Cada modelo tem três níveis de detalhe, esqueleto e movimentos. Há [25 gravações](aves/sons/) e [cinco arquivos Blender](aves/blender/). Todas as espécies podem ser importadas no Blender pelo GLB.
+Do bem-te-vi ao tucano-de-bico-verde, esta coleção reúne **25 espécies registradas em Garuva, Santa Catarina**. Na galeria, você pode girar os modelos, observar o voo e ouvir os cantos. Cada ave tem um esqueleto animado e três níveis de detalhe. A coleção inclui [25 gravações](aves/sons/).
 
-**25 animated birds from southern Brazil for Three.js and Blender.** Explore the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) in Portuguese. Original code is MIT. Original models and educational text are CC BY 4.0. Recordings retain their individual licenses.
+*Explore 25 animated bird species from southern Brazil in the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) or download the GLB files for Three.js and Blender.*
 
-O [inventário de Garuva](docs/aves/) orientou a seleção. A quantidade de registros depende do esforço de observação. Os modelos são aproximações artísticas e ainda precisam de revisão ornitológica. Evite usá-los para identificação científica.
+## Como usar os modelos
 
-## Uso local
+- **Na galeria**, clique no nome da ave para escolher uma espécie. Abra o seletor novamente e clique em **Baixar GLB** para salvar o modelo exibido.
+- **No Blender**, importe o GLB pela opção **Arquivo → Importar → glTF 2.0**. Você também pode abrir um dos [cinco arquivos .blend](aves/blender/).
+- **No Three.js**, use `carregarAve` para adicionar uma ave à cena. O [guia técnico](aves/README.md#uso-com-threejs) mostra como animá-la e controlar o nível de detalhe.
 
-Com Node.js 22.12 ou superior, execute `npm ci`, `npm test` e `npm run dev`. Abra [a galeria local](http://127.0.0.1:5199/aves.html). Para gerar o site estático em `site/`, execute `npm run build`. O site inclui apenas a demonstração, seus recursos e os avisos de licença.
+## Rodar a galeria localmente
 
-Em projetos que empacotam o JavaScript, copie os GLBs para uma pasta pública e informe a URL dessa pasta, com barra final, em `carregarAve(chave, { base })`. O [guia técnico](aves/README.md) explica animação, geração e exportação para o jogo.
+Com Node.js 22.12 ou superior, execute os comandos na raiz do repositório.
 
-## Integração com o jogo
+```sh
+npm ci
+npm run dev
+```
 
-O jogo e a biblioteca têm históricos independentes. Avalie cada mudança pela utilidade fora do jogo. Aceitamos melhorias de anatomia, movimento, som, desempenho e ferramentas reutilizáveis. Mantenha mapas, contas, serviços, telemetria, configurações e regras de aparição no jogo.
+Abra [a galeria local](http://127.0.0.1:5199/aves.html). Para executar os testes, use `npm test`. Para gerar o site estático na pasta `site/`, use `npm run build`.
 
-1. Com Python 3.10+, Gitleaks e zstd instalados, execute `python3 tools/revisar.py --jogo ../jogo aves/especies/pardal.mjs` indicando a pasta local e cada arquivo desejado. O comando verifica os candidatos e os separa em uma pasta dentro de `.git`. Nenhum arquivo de trabalho é substituído.
-2. Compare com `git diff --no-index aves/especies/pardal.mjs PASTA/aves/especies/pardal.mjs`. Incorpore só os trechos aprovados. Confira autoria, licença, alterações, referências e metadados. Regenere modelos a partir do código revisado quando possível. O importador recusa arquivos Blender. Se precisar incluí-los manualmente, remova caminhos locais e confira o conteúdo descompactado.
-3. Atualize os créditos, rode `npm test` e `npm run build`. Adicione caminhos explícitos com `git add`. Confira `git diff --cached` e rode `python3 tools/revisar.py` para verificar todo o índice antes do commit. Revise também `site/` com `gitleaks dir --redact=100 site` antes de publicar a galeria. As verificações automáticas complementam a revisão humana.
-4. Para levar modelos de volta ao jogo, use a opção `--jogo` do gerador e transfira os GLBs otimizados selecionados. Nenhum comando de integração publica ou sincroniza automaticamente.
+## Fontes e contribuições
 
-## Licenças
+O [inventário de Garuva](docs/aves/) orientou a seleção das espécies. Os modelos são representações artísticas e ainda precisam de revisão ornitológica. Para identificar uma ave em campo, consulte um guia especializado.
 
-Garuva 3D · Arlindo Ferretti Junior. Código próprio sob [MIT](aves/LICENSE). Modelos, texturas, animações e textos educativos próprios sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Ao redistribuir, preserve os [créditos por arquivo](aves/CREDITOS.md) e consulte o [guia de licenças](aves/LICENSING.md). Gravações e dados de terceiros mantêm seus termos de origem.
+Encontrou uma diferença na plumagem, nas proporções ou no movimento? [Abra uma issue](https://github.com/jnferretti/atlantic-forest-birds-3d/issues/new) com o nome da espécie, o detalhe observado e um link para a referência. Evite divulgar a localização de ninhos.
+
+## Autoria e licenças
+
+Garuva 3D · Arlindo Ferretti Junior
+
+- O código próprio usa a [licença MIT](aves/LICENSE).
+- Modelos, texturas, animações e textos educativos próprios usam [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- As gravações usam CC BY 4.0 ou CC0. Consulte os [créditos de cada gravação](aves/CREDITOS.md#sons) e o [guia de licenças](aves/LICENSING.md) antes de redistribuir a coleção.

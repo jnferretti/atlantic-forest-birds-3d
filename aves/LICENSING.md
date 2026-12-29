@@ -1,6 +1,6 @@
 # Aves da Mata Atlântica em 3D · Guia de licenças
 
-© 2026 Garuva 3D pelas contribuições originais. Este guia cobre a biblioteca e a demonstração deste repositório independente. O jogo não integra a distribuição.
+© 2026 Garuva 3D pelas contribuições originais. Este guia cobre os modelos, o código, a documentação e a galeria interativa.
 
 ## Código
 

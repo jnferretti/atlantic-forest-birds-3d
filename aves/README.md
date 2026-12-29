@@ -1,14 +1,10 @@
-# Aves da Mata Atlântica em 3D
+# Guia dos modelos 3D
 
-Vinte e cinco aves comuns de Garuva, SC, e da Mata Atlântica em volta, adultas, em escala real, para Three.js e Blender. A escolha seguiu os registros do município: o estudo está em [docs/aves](../docs/aves/README.md).
-
-Ver no navegador: `npm run dev` e abrir `http://localhost:5199/aves.html`.
-
-## Licenças
-
-O código próprio usa [MIT](LICENSE). Os modelos, as texturas, as animações e os textos educativos próprios usam [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Consulte o [guia de licenças](LICENSING.md) e os [créditos de cada gravação](CREDITOS.md#sons) antes de redistribuir.
+[Galeria](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Instalação](../README.md#rodar-a-galeria-localmente) · [Licenças](LICENSING.md) · [Créditos](CREDITOS.md)
 
 ## Espécies
+
+Use a chave da tabela para carregar uma ave ou encontrar seu arquivo em [modelos](modelos/). A coluna de registros indica quantas ocorrências constam no [inventário de Garuva](../docs/aves/README.md). O total varia com o esforço de observação.
 
 | Ave | Nome científico | Chave | Registros em Garuva | Pousa |
 |---|---|---|---|---|
@@ -38,43 +34,51 @@ O código próprio usa [MIT](LICENSE). Os modelos, as texturas, as animações e
 | Tucano-de-bico-verde | *Ramphastos dicolorus* | `tucano-de-bico-verde` | 21 | no galho |
 | Pardal | *Passer domesticus* | `pardal` | 20 | no chão |
 
-Registros do GBIF, na consulta descrita no estudo. Onde macho e fêmea são diferentes (canário-da-terra, tiê-preto, tiê-sangue, pardal, rolinha-roxa), o modelo é o macho.
+## Estrutura dos modelos
 
-## O que há em cada modelo
+- Cada GLB reúne três níveis de detalhe que compartilham o mesmo esqueleto. As penas de voo têm ossos próprios.
+- Todas as aves têm os movimentos `repouso`, `canto`, `voo`, `planeio`, `decolagem` e `pouso`. Aves que pousam no chão também têm `andar` e `comer`.
+- A escala usa metros. A frente aponta para +Z e o eixo vertical é +Y. A origem fica entre os pés. O raio do poleiro está em `ave.dados.poleiro`. O valor zero indica pouso no chão.
 
-- Penas de contorno, asa e cauda em geometria. Cada pena de voo tem osso próprio: 10 primárias por asa, 12 retrizes na cauda (10 no tucano).
-- Três níveis no mesmo arquivo e no mesmo esqueleto de 98 ossos: de 65 a 85 mil, de 10 a 13 mil e menos de 2 mil triângulos.
-- Seis movimentos: `repouso`, `canto`, `voo`, `planeio`, `decolagem` e `pouso`. As que pousam no chão têm também `andar` e `comer`; canário, pardal, sabiá e tico-tico andam aos pulinhos.
-- Metros, frente em +Z, cima em +Y. A origem fica no topo do poleiro, entre os pés. O raio do poleiro está em `ave.dados.poleiro`; zero quer dizer que a ave pousa no chão.
+## Uso com Three.js
 
-## Uso
+O exemplo pressupõe uma cena iluminada, uma câmera e um renderizador já configurados. Copie os arquivos GLB para uma pasta servida em `/modelos/` ou ajuste `base` para a URL desejada, mantendo a barra final.
 
 ```js
-import { carregarAve } from './aves/index.js';
-const ave = await carregarAve('tucano-de-bico-verde');   // lod: 'auto', 0, 1 ou 2
-cena.add(ave);
-ave.cantar();
-ave.olharPara(camera.position);
-await ave.voarPara(new THREE.Vector3(2, 1.5, -3));
-// só as que pousam no chão
-ave.andar(0.3);   // m/s, para onde a ave está virada; zero para
-ave.comer();
-// a cada quadro
-ave.atualizar(dt, camera);
+import { carregarAve } from './aves/index.js'
+
+const ave = await carregarAve('tucano-de-bico-verde', { base: '/modelos/' })
+cena.add(ave)
+ave.olharPara(camera.position)
+
+let anterior
+renderer.setAnimationLoop(agora => {
+  const dt = anterior === undefined ? 0 : (agora - anterior) / 1000
+  anterior = agora
+  ave.atualizar(dt, camera)
+  renderer.render(cena, camera)
+})
 ```
 
-O som fica por conta da cena: ouça o evento `canto` e toque o arquivo de `sons/`. O nível automático depende de passar a câmera em `atualizar`. No passo, o pé de apoio não escorrega: o movimento acompanha a velocidade pedida, e `ave.dados.passo` guarda a velocidade natural. Quem chama cuida do rumo e da altura do chão. `ave.irma()` cria outra ave da mesma espécie sem repetir malha e textura. Se a ave for descartada, chame `ave.descartar()`.
+Se a cena já tem um ciclo de renderização, adicione apenas `ave.atualizar(dt, camera)` antes de desenhar cada quadro. Informe o tempo em segundos.
 
-## Refazer
+- **Detalhe.** A câmera permite escolher o nível automaticamente pela distância. Para fixar um nível, passe `lod: 0`, `1` ou `2` nas opções de carregamento, do mais detalhado ao mais leve.
+- **Canto.** `ave.cantar()` anima o bico e emite o evento `canto`. Para ouvir a gravação, reproduza o MP3 correspondente de [sons](sons/) ao receber o evento.
+- **Voo.** `ave.voarPara(destino)` recebe um `THREE.Vector3`. Continue atualizando a ave durante o voo. A promessa se resolve quando ela pousa ou quando você interrompe o voo.
+- **Chão.** Para espécies que andam, use `ave.andar(0.3)` para avançar a 0,3 m/s, `ave.andar(0)` para parar e `ave.comer()` para bicar.
+- **Bandos.** `ave.irma()` cria outra ave que compartilha geometria e texturas. Descarte as cópias antes de chamar `ave.descartar()` na original.
 
-- `node aves/gerador/gerar.mjs [especie]` recria os GLB (precisa de ImageMagick; `--rapido` dispensa).
-- `node aves/gerador/gerar.mjs bem-te-vi --jogo` grava em `public/bichos` a versão da cidade, com textura de 1024 e geometria comprimida (precisa do gltfpack). O bem-te-vi e o tico-tico mantêm o nível mais detalhado. Para as outras 23 espécies, acrescente `--sem-perto`. No celular e na qualidade baixa, o tico-tico usa no máximo o nível intermediário.
-- `node --test aves/aves.test.mjs` confere medidas, níveis, dedos e ciclo de voo.
-- `python aves/conferir_blender.py` (bpy 4.5) abre os GLB e grava os `.blend`; com `--so-conferir`, só confere. O repositório traz os `.blend` de cinco aves; as outras abrem no Blender pelo próprio GLB, ou pelo comando com o nome da espécie.
-- `node aves/fotos.mjs saida.png '[{"a":"bem-te-vi","cam":[0.9,0.12,0.1,0,0.045,0],"fov":18}]'` fotografa na bancada.
+## Geração e testes
 
-Para criar outra ave, copie um arquivo de `especies/` que use `gerador/molde.mjs`, como `sabia-laranjeira.mjs`. Bastam uma foto de perfil, com 16 pontos no dorso e 16 no ventre, e as medidas do AVONET; as cores são uma função do lugar da pena no corpo. O tempo do bico no canto vem de `sons/silabas.json`, medido no volume de cada gravação.
+Execute os comandos na raiz do repositório.
+
+- `node aves/gerador/gerar.mjs bem-te-vi` recria o GLB com ImageMagick. Use `--rapido` para gerar uma versão com texturas PNG sem essa dependência.
+- `npm test` verifica medidas, níveis de detalhe e animações.
+- `python3 aves/conferir_blender.py --so-conferir` valida os modelos com `bpy` 4.5. Para gerar um arquivo editável, use `python3 aves/conferir_blender.py bem-te-vi`. Isso substitui o arquivo da espécie em [blender](blender/).
+- Com a galeria local em execução, Chrome e ImageMagick instalados, use `node aves/fotos.mjs saida.png '[{"a":"bem-te-vi","cam":[0.9,0.12,0.1,0,0.045,0],"fov":18}]'` para gerar uma imagem.
+
+Para modelar outra espécie, consulte o exemplo do [sabiá-laranjeira](especies/sabia-laranjeira.mjs) e o [molde](gerador/molde.mjs). O perfil usa 16 pontos no dorso e 16 no ventre. Para as espécies com gravação, [silabas.json](sons/silabas.json) contém os tempos usados na animação do bico.
 
 ## Fontes e limites
 
-Medidas do [AVONET](https://doi.org/10.1111/ele.13898): asa, cauda, bico e tarso. A largura do corpo, a curvatura do bico e as cores foram estimadas a olho em fotos do iNaturalist e ainda precisam da revisão de um ornitólogo. As vinte aves feitas com o molde usam proporções de asa e de pernas comuns ao grupo, ajustadas pelas medidas. Não há fêmea das espécies em que ela é diferente, nem jovem, nem muda. O passo e a bicada foram feitos de observação geral, sem vídeo medido quadro a quadro. Créditos em [CREDITOS.md](CREDITOS.md).
+As medidas de asa, cauda, bico e tarso das 25 espécies com gravação vêm do [AVONET](https://doi.org/10.1111/ele.13898). As referências fotográficas orientaram as estimativas de largura do corpo, curvatura do bico e cor da plumagem. Os modelos representam adultos e não cobrem todas as variações de sexo, idade ou muda. Os movimentos são aproximações artísticas. Consulte os [créditos](CREDITOS.md) para conhecer as fontes.
