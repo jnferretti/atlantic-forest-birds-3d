@@ -124,7 +124,6 @@ Execute os comandos na raiz do repositório.
 - `node aves/gerador/gerar.mjs bem-te-vi` recria o GLB com ImageMagick. Use `--rapido` para gerar uma versão com texturas PNG sem essa dependência.
 - `npm test` verifica medidas, níveis de detalhe e animações.
 - `python3 aves/conferir_blender.py --so-conferir` valida os modelos com `bpy` 4.5. Para gerar um arquivo editável, use `python3 aves/conferir_blender.py bem-te-vi`. Isso substitui o arquivo da espécie em [blender](blender/).
-- Com a galeria local em execução, Chrome e ImageMagick instalados, use `node aves/fotos.mjs saida.png '[{"a":"bem-te-vi","cam":[0.9,0.12,0.1,0,0.045,0],"fov":18}]'` para gerar uma imagem.
 
 Para recriar os seis efeitos sintéticos, execute `node aves/gerador/efeitos.mjs` com FFmpeg instalado. Para gerar uma versão compacta de um modelo, use `node aves/gerador/gerar.mjs bem-te-vi --compacto` com ImageMagick e gltfpack. O resultado fica em `public/compactos/`.
 

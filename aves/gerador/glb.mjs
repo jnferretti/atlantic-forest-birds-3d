@@ -1,3 +1,4 @@
+import {creditosModelo} from './creditos.mjs';
 // PNG e GLB escritos à mão: o gerador roda só com Node, sem navegador.
 import {deflateSync,crc32} from 'node:zlib';
 export function png(rgba,w,h){
@@ -7,7 +8,7 @@ export function png(rgba,w,h){
   return Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),b('IHDR',i),b('IDAT',deflateSync(linha,{level:6})),b('IEND',Buffer.alloc(0))]);
 }
 export function glb({ossos,lods,materiais,imagens,clipes,extras}){
-  const partes=[];let tam=0;const J={asset:{version:'2.0',generator:'garuva-aves',copyright:extras.credito},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],skins:[],accessors:[],bufferViews:[],buffers:[],materials:materiais,animations:[]};
+  const partes=[];let tam=0;const J={asset:{version:'2.0',generator:'garuva-aves',copyright:extras.credito,extras:creditosModelo(extras)},scene:0,scenes:[{nodes:[]}],nodes:[],meshes:[],skins:[],accessors:[],bufferViews:[],buffers:[],materials:materiais,animations:[]};
   const bv=(buf,target,stride)=>{const b=Buffer.from(buf.buffer??buf,buf.byteOffset??0,buf.byteLength),pad=(4-b.length%4)%4;J.bufferViews.push({buffer:0,byteOffset:tam,byteLength:b.length,...(target&&{target}),...(stride&&{byteStride:stride})});partes.push(b,Buffer.alloc(pad));tam+=b.length+pad;return J.bufferViews.length-1;};
   const CT=new Map([[Float32Array,5126],[Uint8Array,5121],[Uint16Array,5123],[Uint32Array,5125],[Int16Array,5122],[Int8Array,5120]]);
   const ac=(arr,type,o={})=>{const n={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16}[type],{target,stride,norm,mm}=o,a={bufferView:bv(arr,target,stride),componentType:CT.get(arr.constructor),count:o.count??arr.length/n,type};if(norm)a.normalized=true;if(mm){a.min=Array(n).fill(1/0);a.max=Array(n).fill(-1/0);for(let i=0;i<arr.length;i++){a.min[i%n]=Math.min(a.min[i%n],arr[i]);a.max[i%n]=Math.max(a.max[i%n],arr[i]);}}J.accessors.push(a);return J.accessors.length-1;};

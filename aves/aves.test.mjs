@@ -206,3 +206,16 @@ test('pica-pau usa faixas contínuas e transições graduais no peito',async()=>
   assert.ok(Math.min(...cores)<.04&&Math.max(...cores)>.75);
   assert.ok(cores.some(v=>v>.2&&v<.6));
 });
+
+test('os modelos avulsos preservam a origem, a licença e as referências', async () => {
+  const {creditosModelo} = await import('./gerador/creditos.mjs');
+  const {especies} = await import('./index.js');
+  for (const id of especies) {
+    const {J} = ler(id);
+    const dados = J.nodes[J.scenes[0].nodes[0]].extras;
+    assert.equal(dados.nome, id);
+    assert.deepEqual(J.asset.extras, creditosModelo(dados), id);
+    assert.ok(J.asset.extras.source.endsWith('/' + id + '.glb'));
+    assert.equal(J.asset.extras.license, 'https://creativecommons.org/licenses/by/4.0/');
+  }
+});

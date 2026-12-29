@@ -7,6 +7,7 @@ await build({
   build: { outDir: 'site', rolldownOptions: { input: 'aves.html' } }
 });
 await rename('site/aves.html', 'site/index.html');
+await copyFile('LICENSE', 'site/LICENSE');
 await writeFile('site/.nojekyll', '');
 for (const [dir, ext] of [['modelos','glb'], ['sons','mp3']]) {
   await mkdir('site/aves/' + dir, {recursive: true});
@@ -28,7 +29,7 @@ for (const name of ['LICENSE','LICENSE-three.txt','LICENSE-meshoptimizer.txt','C
   }
 }
 
-// Créditos completos em um único arquivo, inclusive para o jogo sem conexão.
+// Créditos completos em um único arquivo, para consulta sem conexão.
 const avisos = ['aves/CREDITOS.md', 'aves/LICENSING.md', 'aves/LICENSE',
   'aves/LICENSE-three.txt', 'aves/LICENSE-meshoptimizer.txt'];
 const textos = await Promise.all(avisos.map(f => readFile('site/' + f, 'utf8')));

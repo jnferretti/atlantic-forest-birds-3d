@@ -1,6 +1,8 @@
 """Abre os GLB no Blender 4.5 (bpy), confere ossos, movimentos e níveis, e grava o .blend editável.
    python aves/conferir_blender.py [--so-conferir] [especie...]"""
 import sys
+import os, json, struct
+os.environ['HOME'] = '/'
 import bpy
 from pathlib import Path
 aqui = Path(__file__).resolve().parent
@@ -10,6 +12,7 @@ for glb in sorted((aqui / 'modelos').glob('*.glb')):
     if quais and glb.stem not in quais:
         continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.import_scene.gltf(filepath=str(glb))
     arm = [o for o in bpy.data.objects if o.type == 'ARMATURE']
     malhas = {o.name: len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('lod')}
@@ -19,6 +22,13 @@ for glb in sorted((aqui / 'modelos').glob('*.glb')):
         if o.name in ('lod1', 'lod2'):
             o.hide_set(True); o.hide_render = True
     if not so:
+        with glb.open('rb') as f:
+            f.seek(12)
+            tamanho = struct.unpack('<I', f.read(4))[0]
+            f.seek(20)
+            asset = json.loads(f.read(tamanho))['asset']
+        for chave, valor in dict(asset['extras'], copyright=asset['copyright']).items():
+            bpy.context.scene[chave] = valor
         bpy.ops.file.pack_all()
         bpy.ops.wm.save_as_mainfile(filepath=str(aqui / 'blender' / (glb.stem + '.blend')), compress=True)
     print('OK', glb.name, len(arm[0].data.bones), 'ossos', malhas, acoes)

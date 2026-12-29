@@ -1,7 +1,0 @@
-// node aves/fotos.mjs saida.png '[{"a":"bem-te-vi","cam":[...]},...]' [LxA] [colunas]   folha de fotos da bancada (dev na porta 5199)
-import {chromium} from 'playwright';import {mkdirSync,rmdirSync,statSync,writeFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';
-mkdirSync('tmp',{recursive:true});
-const T='tmp/.trava';for(;;){try{mkdirSync(T);break;}catch{try{if(Date.now()-statSync(T).mtimeMs>180000)rmdirSync(T);}catch{}await new Promise(r=>setTimeout(r,400));}}process.on('exit',()=>{try{rmdirSync(T)}catch{}});for(const s of['SIGINT','SIGTERM'])process.on(s,()=>process.exit(1));
-const[sai,js,tam='900x900',col='2']=process.argv.slice(2),[w,h]=tam.split('x').map(Number),b=await chromium.launch({channel:'chrome',args:['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']});
-try{const p=await b.newPage({viewport:{width:w,height:h}});p.setDefaultTimeout(40000);p.on('console',m=>{if(['error','warning'].includes(m.type()))console.log(m.type(),m.text().slice(0,700));});p.on('pageerror',e=>console.log('ERRO',e.message));await p.goto('http://127.0.0.1:5199/aves/bancada.html');await p.waitForFunction('window.__pronto');const L=JSON.parse(js),arqs=[];for(let i=0;i<L.length;i++){const t=await p.evaluate(x=>foto(x),L[i]);const f=`${sai}.${i}.png`;await p.screenshot({path:f});arqs.push(f);console.log(i,t);}
-execFileSync('magick',['montage',...arqs,'-geometry','+3+3','-tile',col+'x','-quality','88',sai],{stdio:['ignore','ignore','ignore']});}catch(e){if(!/montage/.test(e.message))console.log(e.message);}finally{await b.close();}

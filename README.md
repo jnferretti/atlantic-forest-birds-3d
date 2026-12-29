@@ -25,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Abra [a galeria local](http://127.0.0.1:5199/aves.html). Para executar os testes, use `npm test`. Para gerar o site estático na pasta `site/`, use `npm run build`. A compilação reúne os créditos e as licenças em `site/CREDITOS.txt`. Inclua o arquivo nos créditos do jogo e acrescente quaisquer alterações feitas na integração.
+Abra [a galeria local](http://127.0.0.1:5199/aves.html). Para executar os testes, use `npm test`. Para gerar o site estático na pasta `site/`, use `npm run build`. A compilação reúne os créditos e as licenças em `site/CREDITOS.txt`. Inclua o arquivo nos créditos do seu projeto e acrescente quaisquer alterações feitas na integração.
 
 ## Fontes e contribuições
 
