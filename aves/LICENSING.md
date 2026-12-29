@@ -21,6 +21,6 @@ Exemplo para uma adaptação de um modelo
 - As medidas do AVONET têm [atribuição própria](https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/CREDITOS.md#medidas). As fotos consultadas como referência pertencem aos respectivos autores e não integram a distribuição.
 - O [inventário regional](https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/docs/aves/README.md) documenta separadamente as fontes e as licenças dos registros de ocorrência.
 
-Os fundos da galeria foram gerados com a ferramenta de imagens da OpenAI e convertidos em WebP. Consulte os [termos da OpenAI](https://openai.com/policies/terms-of-use/). Os pacotes de modelos para o jogo não precisam dos fundos.
+Os fundos da galeria foram gerados com a ferramenta de imagens da OpenAI e convertidos em WebP. Consulte os [termos da OpenAI](https://openai.com/policies/terms-of-use/). Os modelos podem ser usados sem os fundos da galeria.
 
 Ao distribuir a coleção completa, inclua este guia, os arquivos de licença e [CREDITOS.md](https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/CREDITOS.md).
