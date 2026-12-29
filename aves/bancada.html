@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Bancada de aves</title><style>html,body{margin:0;height:100%;overflow:hidden}canvas{display:block}</style>
+<script type="module">
+// Só para desenvolver: ?a=bem-te-vi&clip=repouso&t=0&lod=0&cam=x,y,z,ax,ay,az&fov=20 (metros). Usada por aves/fotos.mjs
+import * as THREE from 'three';import {carregarAve} from './index.js';import {ambiente,galho,chao} from './cena.js';
+const rend=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rend.setPixelRatio(1);rend.setSize(innerWidth,innerHeight);rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFShadowMap;rend.toneMapping=THREE.NeutralToneMapping;rend.toneMappingExposure=.95;document.body.append(rend.domElement);
+const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,innerWidth/innerHeight,.01,50),luz=ambiente(rend,cena);let ave,pol;
+window.foto=async(P)=>{if(!ave||ave.chave!==P.a){if(ave){ave.descartar();cena.remove(pol);}ave=await carregarAve(P.a,{lod:0});cena.add(ave);pol=ave.dados.poleiro?galho(ave.dados.poleiro):chao();cena.add(pol);luz.enquadra(ave.dados.poleiro>.01?.36:.2);}
+  pol.visible=P.galho!==0;ave.usarLod(P.lod||0);ave.mixer.stopAllAction();ave.atual=null;ave.tocar(P.clip||'repouso',0);ave.mixer.setTime(P.t||0);ave.position.y=0;ave.traverse(n=>{if(n.isMesh)n.castShadow=P.sombra!==0;});if(P.gira)for(const n of['pescoco1','pescoco2','cabeca'])ave.ossos[n].rotateY(P.gira/3);const c=P.cam;cam.fov=P.fov||20;cam.position.set(c[0],c[1],c[2]);cam.lookAt(c[3],c[4],c[5]);cam.updateProjectionMatrix();
+  ave.materiais.forEach(m=>m.wireframe=!!P.fio);cena.overrideMaterial=P.normal?(window.mn??=new THREE.MeshNormalMaterial({side:2})):null;rend.render(cena,cam);rend.render(cena,cam);return rend.info.render.triangles;};
+window.THREE=THREE;window.__pronto=true;
+</script>

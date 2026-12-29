@@ -1,0 +1,23 @@
+# Aves da Mata Atlântica em 3D · Guia de licenças
+
+© 2026 Garuva 3D pelas contribuições originais. Este guia cobre a biblioteca e a demonstração deste repositório independente. O jogo não integra a distribuição.
+
+## Código
+
+O código próprio da biblioteca, do gerador, dos testes e da demonstração usa a [licença MIT](LICENSE). Preserve o aviso de direitos autorais e o texto da licença nas cópias ou porções substanciais do código. Ao redistribuir Three.js, inclua também [o aviso do Three.js](LICENSE-three.txt). A demonstração inclui ainda o [decodificador meshoptimizer](LICENSE-meshoptimizer.txt), sob MIT.
+
+## Modelos e textos
+
+Os modelos originais em GLB e Blender, as texturas, as animações e os textos educativos próprios usam [Creative Commons Atribuição 4.0 Internacional](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Você pode compartilhar e adaptar essas obras, inclusive para uso comercial. Dê crédito, inclua o link da licença, mantenha o link da fonte quando disponível e indique as alterações.
+
+Exemplo para uma adaptação de um modelo
+
+> Pardal, da coleção Aves da Mata Atlântica em 3D, por Garuva 3D. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Fonte](https://github.com/jnferretti/atlantic-forest-birds-3d). Textura adaptada e malha simplificada.
+
+## Gravações, medidas e referências
+
+- Cada gravação em `sons/` mantém a licença indicada nos [créditos por arquivo](CREDITOS.md#sons). Para as gravações [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), preserve o autor, a origem, a licença e o histórico de edições. Registre também suas alterações. Para as gravações [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), o crédito é facultativo.
+- As medidas do AVONET têm [atribuição própria](CREDITOS.md#medidas). As fotos consultadas como referência pertencem aos respectivos autores e não integram a distribuição.
+- O [inventário regional](../docs/aves/README.md) documenta separadamente as fontes e as licenças dos registros de ocorrência.
+
+Ao distribuir a coleção completa, inclua este guia, os arquivos de licença e [CREDITOS.md](CREDITOS.md).

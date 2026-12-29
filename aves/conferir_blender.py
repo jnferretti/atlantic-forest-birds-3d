@@ -1,0 +1,24 @@
+"""Abre os GLB no Blender 4.5 (bpy), confere ossos, movimentos e níveis, e grava o .blend editável.
+   python aves/conferir_blender.py [--so-conferir] [especie...]"""
+import sys
+import bpy
+from pathlib import Path
+aqui = Path(__file__).resolve().parent
+(aqui / 'blender').mkdir(exist_ok=True)
+so, quais = '--so-conferir' in sys.argv, [a for a in sys.argv[1:] if not a.startswith('--')]
+for glb in sorted((aqui / 'modelos').glob('*.glb')):
+    if quais and glb.stem not in quais:
+        continue
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=str(glb))
+    arm = [o for o in bpy.data.objects if o.type == 'ARMATURE']
+    malhas = {o.name: len(o.data.polygons) for o in bpy.data.objects if o.type == 'MESH' and o.name.startswith('lod')}
+    acoes = sorted(a.name for a in bpy.data.actions)
+    assert len(arm) == 1 and len(malhas) == 3 and len(acoes) >= 6, (glb.name, len(arm), malhas, acoes)
+    for o in bpy.data.objects:
+        if o.name in ('lod1', 'lod2'):
+            o.hide_set(True); o.hide_render = True
+    if not so:
+        bpy.ops.file.pack_all()
+        bpy.ops.wm.save_as_mainfile(filepath=str(aqui / 'blender' / (glb.stem + '.blend')), compress=True)
+    print('OK', glb.name, len(arm[0].data.bones), 'ossos', malhas, acoes)
