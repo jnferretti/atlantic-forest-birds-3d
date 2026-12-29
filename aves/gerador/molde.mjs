@@ -64,7 +64,7 @@ export function molde(o){
     if(t>.36&&t<1.2&&k>3.4&&k<8.2){cel='corpo2';La=1.0;Wa=.62;sobre=.42*sm(.36,.5,t)*sm(1.2,1,t)*sm(3.4,4.2,k)*sm(8.2,7.5,k)*(o.escapular??1);}
     else if(k>6.3&&k<8.8&&t>=.8&&t<1.75)sobre=.24*sm(6.3,7.1,k)*sm(8.8,8,k)*sm(.8,1,t)*sm(1.75,1.45,t)*(o.peitoral??1);
     const h=sm(7.6,10.4,k);La=lerp(La,.36,h);Wa=lerp(Wa,.15,h);if(k>13){const z=sm(13,15,k);La*=1-.5*z;Wa*=1-.4*z;}if(k>9.4)cel=H(k*13,t*29)>.5?'cabeca1':'cabeca2';if(k>8&&k<11&&t<1.4)La*=1.2;if(k>8)lift=.07;
-    const R={cor:co,ponta:pt,L:La*e6*(ob.L??1),W:Wa*e6*(ob.W??1),cel:ob.cel||cel,lift:ob.lift??lift,giro:0,sobre:sobre*f*(ob.sobre??1)};if(ob.L===0)R.L=0;return R;};
+    const R={amostras:ob.amostras,cor:co,ponta:pt,L:La*e6*(ob.L??1),W:Wa*e6*(ob.W??1),cel:ob.cel||cel,lift:ob.lift??lift,giro:0,sobre:sobre*f*(ob.sobre??1)};if(ob.L===0)R.L=0;return R;};
   const A=o.asa,ped=P.cor||[c(0x3b3e44),c(0x666a72)],dd=P.garra||1,dedo=(co,ra,an,dx,dz,un,tras)=>({c:co*q,r:ra*rq,ang:an,dx:dx*rq*1.1,dz:dz*rq,...(tras&&{tras:true}),unha:un*q*dd});
   return {
     chave:o.chave,nome:o.nome,cientifico:o.cientifico,semente:o.semente||7,claro:o.claro,...(o.chao&&{chao:true}),corpo,idx:{corpo:3,peito:5.4,p1:8,p2:9.2,cab:10.6,...o.idx},densidade:1.04*(o.densidade||1),dens1:.76*(o.dens1||1),passo:.34,rabada:9*f,pluma,cheio,escamas:o.escamas,desenho:o.desenho,padraoContinuo:o.padraoContinuo,

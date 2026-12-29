@@ -13,12 +13,12 @@ export default ardeideo({
     [3.4,29.1,9.3,28.6,2.65],[3.9,30.7,9.5,29,2.65],[5,32.1,10.4,29.2,2.6],[6.7,33.1,11.6,29.3,2.5],
     [9,33.6,12.8,29.3,2.2],[11.4,33.4,13.9,29.4,1.9],[13.5,32.8,14.7,29.6,1.5],[15,32,15,29.9,1]],
   dir:[-.91,-.415],punho:[6.3,23.7],baseCauda:[-9.5,14.8],dirCauda:[-.93,-.368],
-  asaCor:0xaab4c0,forro:0xd1d4d6,coxa:0xe1e0d9,reme:lisa(0x758294,0x959fab),tercia:cinza,retriz:cinza,coberta:cinza,
+  asaCor:0x99a5b4,forro:0xd1d4d6,coxa:0xe1e0d9,reme:lisa(0x758294,0x959fab),tercia:lisa(0x111e26,0x1a2b39),retriz:cinza,coberta:cinza,
   pena:(k,t,j)=>{
-    if(k>16&&k<18.6&&t<.18)return {cor:0xf6f5ee,L:3.3,W:.36,lift:.14,cel:'solta1'};
-    if(k>15.4&&k<21.35&&t<1.2+.06*j)return {cor:0x101c23,ponta:0x19292e};
-    if(k<7.5&&t<1.06)return {cor:0x13222a,ponta:0x203239};
-    if(k<7&&t<1.72)return {cor:0x9eaab6,ponta:0xb3bec6};
+    if(k>16.7&&k<17.9&&t<.24)return {cor:0xf6f5ee,L:5.6,W:.29,lift:.47,cel:'solta1'};
+    if(k>16.15&&k<21.35&&t<1.08+.06*j)return {cor:0x101c23,ponta:0x19292e};
+    if(k<9.5&&t<.68-.12*Math.max(0,k-6))return {cor:0x101b21,ponta:0x17232c,L:1.18,W:1.14,lift:.24};
+    if(k<7.8&&t<1.72)return {cor:0x9eaab6,ponta:0xb3bec6};
     return {cor:t<1.25&&k<16?0xbfc5c7:0xe5e4dc,ponta:0xf0efe8};
   },
   loro:0x9aab86,olho:.81,iris:[0xa42517,0xef5029],corBico:(x,h,s)=>mix(c(0x131a20),c(0x51565a),s?.18*h:.6*(1-x)),

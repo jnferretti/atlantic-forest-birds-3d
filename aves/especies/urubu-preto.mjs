@@ -4,17 +4,17 @@ const PRETO=c(0x161719),PONTA=c(0x26272a),MARROM=c(0x262527),PELE=c(0x414448),PE
 export default molde({
   chave:'urubu-preto',queixo:0,nome:'Urubu-preto',cientifico:'Coragyps atratus',semente:43,chao:true,jeito:'urubu',px:12,pe:[322,880],pena:.62,
   medidas:{asa:410,sec:320,cauda:180,tarso:76.1,bicoLarg:14.8,bicoAlt:16.1},
-  D:[[125,745],[150,690],[180,632],[215,578],[250,540],[280,508],[300,485],[315,468],[326,448],[338,418],[346,385],[349,350],[355,318],[378,298],[408,293],[435,305]],
-  V:[[165,850],[215,835],[265,812],[315,780],[365,745],[410,700],[436,645],[448,590],[440,550],[418,512],[420,455],[428,400],[428,382],[434,368],[440,358],[445,352]],
-  gordo:.80,testa:.72,cabeca:{eixo:[392,380],ang:28,de:9.4,ate:12},
+  D:[[125,745],[150,690],[180,632],[211,590],[243,556],[276,528],[310,505],[344,490],[376,482],[406,477],[433,468],[457,447],[475,423],[505,403],[542,400],[567,414]],
+  V:[[165,850],[215,835],[265,812],[315,780],[365,745],[410,700],[453,646],[473,601],[482,573],[493,550],[511,529],[532,511],[546,496],[556,483],[561,471],[568,462]],
+  escapular:.52,gordo:.82,testa:.79,cabeca:{eixo:[521,483],ang:18,de:9.4,ate:12},
   cor:({x,y,k,r,r2})=>{
     // cabeça e alto do pescoço sem pena
-    if(k>10.6+.3*(r-.5))return{cor:mix(PELE,PELE2,(.5+.18*Math.sin(.85*y+.32*x+2*r)+.26*(r2-.5))),L:0};
-    if(k>9.4)return{cor:mix(c(0x15171b),c(0x22252a),r),L:1.7,W:1.6};
+    if(k>10.15+.3*(r-.5))return{cor:mix(PELE,PELE2,(.38+.24*Math.sin(.54*y+.18*x+1.1*r)+.3*(r2-.5))),L:0};
+    if(k>8.3)return{cor:mix(c(0x11131b),c(0x282e35),r),ponta:0x302e33,L:1.32+.28*r,W:1.23,lift:.18};
     return r2>.8?[MARROM,PONTA]:[PRETO,PONTA];},
-  olho:{p:[412,326],r:.52,pele:0x4a4340,palpebra:0x5a524e,borda:0x1a1716,iris:[0x1a100a,0x3a2416]},
-  bico:{cima:[438,322],boca:[428,342],baixo:[438,350],ponta:[470,372],w:.72,altura:1.26,curva:4.1,gonis:1.2,fenda:1.3,fina:2.4,gancho:.23,retorno:.08,inf:.86,cor:(x,h,sup)=>mix(c(0x3a3634),c(0x767471),sm(.45,.8,x)),dentro:0x8a5a54,narina:{s:.40,v:.75,r:.27}},
-  asa:{externas:5,punho:[430,600],ponta:[85,850],maior:0x353232,media:0x373434,menor:0x3a3636,forro:0x2a2828,largP:.115},
+  olho:{p:[537,436],r:.78,fundo:.47,livre:1.24,pele:0x4a4340,palpebra:0x5a524e,borda:0x1a1716,iris:[0x1a100a,0x3a2416]},
+  bico:{cima:[565,423],boca:[555,443],baixo:[559,453],ponta:[631,481],w:.81,altura:1.45,curva:3.6,gonis:1.6,fenda:1.45,fina:2.6,gancho:.16,retorno:.045,inf:.82,cor:(x,h,sup)=>mix(c(0x3a3634),c(0xd4ccc1),sm(.45,.8,x)),dentro:0x8a5a54,narina:{s:.40,v:.75,r:.27}},
+  asa:{externas:5,punho:[437,577],ponta:[67,814],maior:0x353232,media:0x373434,menor:0x3a3636,forro:0x2a2828,largP:.115},
   cauda:{base:[165,790],ponta:[60,925],larg:4.0,perfil:m=>1-.02*m*m},
   perna:{cor:[c(0x6e6a64),c(0xa8a298)],calcao:0x161515,unha:0x1c1a19,dedos:.88,grosso:1.05,incl:10,coxa:.9,penas:.35},
   mov:{incl:54,cab:-31,pescoco:24,cauda:1},recolhe:[45,9,54],

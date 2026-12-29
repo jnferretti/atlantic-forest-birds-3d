@@ -29,14 +29,14 @@ export default {
     secundarias:[[0,.862,.055],[0,.85,.068],[0,.838,.081],[0,.825,.094],[0,.81,.106],[0,.795,.117],[0,.775,.128]],terciarias:[[0,.74,.141],[0,.67,.148],[0,.58,.154]],
     leque:[-3,24,84],corMenor:[1,1,1],corForro:c(0x1b1c20)},corBraco:[.02,.02,.025],
   cauda:{n:10,dir:[-.50,-.866],base:[-9.45,2.05],comp:18.1,larg:3.05,fechada:.8,perfil:m=>1-.13*m*m,telha:.12,pilha:1.8},
-  bico:{charneira:[6.7,17.75],quina:.62,alto:.74,res:96,serra:.10,dentes:19,
+  bico:{charneira:[6.7,17.75],quina:.62,alto:.74,res:96,serra:.038,dentes:19,
     sup:[[7.35,21.1,17.75,1.62],[8.4,21.12,17.72,1.55],[9.9,21.02,17.68,1.38],[11.6,20.7,17.52,1.18],[13.3,20.08,17.17,.97],[14.9,19.15,16.6,.75],[16.2,17.95,15.85,.53],[17.1,16.65,15.0,.32],[17.55,15.4,14.35,.15],[17.6,14.3,14.0,.02]],
     inf:[[7.35,16.55,17.78,1.52],[8.4,16.32,17.77,1.49],[9.9,16.12,17.72,1.33],[11.6,15.92,17.55,1.13],[13.3,15.7,17.2,.91],[14.9,15.35,16.6,.67],[16.1,14.95,15.75,.38],[16.9,14.6,14.95,.17],[17.2,14.45,14.6,.02]],
     cor:(x,h,sup,p)=>{const n=N(p.z*1.4,p.y*1.4);let v=sup?mix(c(0xa9bd7c),c(0xd5d78c),sm(.35,.95,h)):mix(c(0xbccb8e),c(0x93b172),sm(.3,1,h));v=mix(v,c(0xe6e3a4),sm(.6,1,x)*.5);v=v.map(q=>q*(.9+.2*n));
-      const irr=N(p.z*2.3,3),serra=sm(sup?.22:.12,sup?.04:.02,h+.16*(irr-.5))*sm(.2,.34,x)*sm(1,.93,x);v=mix(v,c(0xa8402a),serra*.75);if(sup)v=mix(v,c(0x160b0a),sm(.17,.04,h+.09*(N(p.z*9,1)-.5)+.09*Math.abs(((x*19+irr*.4)%1)-.5)*2)*sm(.14,.22,x)*sm(.97,.86,x)*.92);
+      const irr=N(p.z*2.3,3),serra=sm(sup?.22:.12,sup?.04:.02,h+.16*(irr-.5))*sm(.2,.34,x)*sm(1,.93,x);v=mix(v,c(0xa8402a),serra*.56);if(sup)v=mix(v,c(0x853826),sm(.17,.04,h+.09*(N(p.z*9,1)-.5)+.09*Math.abs(((x*19+irr*.4)%1)-.5)*2)*sm(.14,.22,x)*sm(.97,.86,x)*.92);
       const base=sup?.105+.02*Math.sin(h*3):.17-.05*h;return mix(c(0x0b0b0c),v,sm(base,base+.014,x));},
     boca:x=>mix(c(0x5a1a14),c(0x9c3a22),x),lingua:c(0x7a3a30)},
-  olho:{u:10.33,t:1.02,r:.60,fundo:.42,frente:-.1,livre:1.35,pupila:.50,iris:.94,cPup:[.003,.003,.003],cIris1:c(0x9fb23e),cIris2:c(0xc9cf6a),cAnel:c(0x2a120d),cEscl:c(0x33120c),anelR:1.62,anelFundo:.70,abre:.86,achata:.96,cBorda:c(0x3a0d0a),cAnelPele:c(0xd8402e),cPalpebra:c(0xc2402e)},
+  olho:{u:10.33,t:1.02,r:.60,fundo:.42,frente:-.1,livre:1.35,pupila:.50,iris:.94,cPup:[.003,.003,.003],cIris1:c(0x69abc1),cIris2:c(0xb4e0ea),cAnel:c(0x2a120d),cEscl:c(0x33120c),anelR:1.62,anelFundo:.70,abre:.86,achata:.96,cBorda:c(0x3a0d0a),cAnelPele:c(0xd8402e),cPalpebra:c(0xc2402e)},
   poleiro:1.35,
   perna:{x:1.9,calX:.25,cal:[-2.9,2.65],joelho:[-.1,6.2,2.0],coxaR:1.55,tarsoR:.32,coxaL:2.3,corCoxa:c(0x17181d),cor:(u,o)=>mix(c(0x5f7484),c(0x8ea3b0),.5+.5*o.y),corUnha:c(0x2b2c30),dedo:{r:.32},
     dedos:[{c:1.9,r:.26,ang:-.30,dx:-.16,dz:-.1,tras:true,unha:.75},{c:2.5,r:.28,ang:-.16,dx:-.18,dz:.1,unha:.95},{c:3.3,r:.30,ang:.18,dx:.16,dz:.1,unha:1.1},{c:3.0,r:.28,ang:.30,dx:.16,dz:-.1,tras:true,unha:1.0}]},

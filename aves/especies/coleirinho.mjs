@@ -8,15 +8,17 @@ export default molde({
   V:[[353,453],[402,461],[455,473],[507,481],[559,480],[610,467],[660,452],[714,427],[754,385],[780,340],[792,300],[795,274],[800,250],[806,236],[811,228],[814,224]],
   densidade:.77,desenho:k=>k>7,padraoContinuo:k=>k>6.6,ruidoPerfil:.05,tremido:.02,
   cor:({x,y,k,t,r})=>{
-    // Bigode branco entre a máscara e o mento, seguido dos dois colares.
-    if(k>7.6&&t>1.25){
-      const faixa=y-.25*(x-780);
-      if(faixa<257){
-        if(x>735&&Math.abs(y-226+.38*(x-801))<8)return branco;
-        if(x>716||t>2.2)return preto;
-      }else if(faixa<284)return branco;
-      else if(faixa<307)return preto;
-      else return branco;
+    // A faixa malar clara termina em cunha antes do colar branco.
+    if(k>7.2&&t>1.35){
+      const altura=y-.18*(x-778);
+      if(altura<254){
+        if(x>724&&Math.abs(y-213+.34*(x-804))<6+.062*(804-x))return branco;
+        if(t>1.95||x>763&&y>180)return preto;
+        return cinza;
+      }
+      if(altura<293)return branco;
+      if(altura<319&&t>1.58)return preto;
+      return branco;
     }
     if(t<1.39||k>10.3&&t<1.6)return[mix(dorso,cinza,r),cinza];
     return mix(branco,cinza,.42*sm(2.12,1.42,t));

@@ -6,7 +6,7 @@
 
 Use a chave da tabela para carregar uma ave ou encontrar seu arquivo em [modelos](modelos/). A coluna de registros indica quantas ocorrências constam no [inventário de Garuva](../docs/aves/README.md). O total varia com o esforço de observação.
 
-As 24 espécies agrupadas por [ambiente](ambientes.js) têm perfis autorais, medidas aproximadas e ritmos estimados. Os ambientes ilustram possíveis cenários de observação. Todas as aves têm animação de canto. Para o guará, o tapicuru, a saíra-militar e o saí-azul, os sons são efeitos sintéticos ilustrativos. O campo `sintetico` em [fontes.json](sons/fontes.json) identifica esses quatro arquivos.
+As 45 espécies agrupadas por [ambiente](ambientes.js) têm perfis autorais, medidas aproximadas e ritmos estimados. Os ambientes ilustram possíveis cenários de observação. Todas as aves têm animação de canto. Para o guará, o tapicuru, a saíra-militar, o saí-azul, o urubu-de-cabeça-vermelha e o sanhaço-de-encontro-azul, os sons são efeitos sintéticos ilustrativos. O campo `sintetico` em [fontes.json](sons/fontes.json) identifica esses seis arquivos.
 
 | Ave | Nome científico | Chave | Registros em Garuva | Pousa |
 |---|---|---|---|---|
@@ -59,6 +59,27 @@ As 24 espécies agrupadas por [ambiente](ambientes.js) têm perfis autorais, med
 | Gaturamo-verdadeiro | *Euphonia violacea* | `gaturamo-verdadeiro` | 38 | no galho |
 | Teque-teque | *Todirostrum poliocephalum* | `teque-teque` | 44 | no galho |
 | Pula-pula | *Basileuterus culicivorus* | `pula-pula` | 53 | no galho |
+| Beija-flor-rajado | *Ramphodon naevius* | `beija-flor-rajado` | 50 | no galho |
+| Mariquita | *Setophaga pitiayumi* | `mariquita` | 35 | no galho |
+| Urubu-de-cabeça-vermelha | *Cathartes aura* | `urubu-de-cabeca-vermelha` | 30 | no chão |
+| Maitaca-verde | *Pionus maximiliani* | `maitaca-verde` | 30 | no galho |
+| Pia-cobra | *Geothlypis velata* | `pia-cobra` | 29 | no galho |
+| Surucuá-grande | *Trogon viridis* | `surucua-grande` | 33 | no galho |
+| Pica-pau-anão-de-coleira | *Picumnus temminckii* | `pica-pau-anao-de-coleira` | 30 | no galho |
+| Beija-flor-de-fronte-violeta | *Thalurania glaucopis* | `beija-flor-de-fronte-violeta` | 29 | no galho |
+| Capitão-de-saíra | *Attila rufus* | `capitao-de-saira` | 33 | no galho |
+| Miudinho | *Myiornis auricularis* | `miudinho` | 31 | no galho |
+| Arapaçu-rajado | *Xiphorhynchus fuscus* | `arapacu-rajado` | 34 | no galho |
+| Sabiá-una | *Turdus flavipes* | `sabia-una` | 33 | no galho |
+| Garrinchão-de-bico-grande | *Cantorchilus longirostris* | `garrinchao-de-bico-grande` | 30 | no galho |
+| Ferro-velho | *Euphonia pectoralis* | `ferro-velho` | 24 | no galho |
+| Chorozinho-de-asa-vermelha | *Herpsilochmus rufimarginatus* | `chorozinho-de-asa-vermelha` | 31 | no galho |
+| Papa-taoca-do-sul | *Pyriglena leucoptera* | `papa-taoca-do-sul` | 31 | no galho |
+| Chocão-carijó | *Hypoedaleus guttatus* | `chocao-carijo` | 26 | no galho |
+| Pichororé | *Synallaxis ruficapilla* | `pichorore` | 29 | no galho |
+| Sanhaço-de-encontro-azul | *Thraupis cyanoptera* | `sanhaco-de-encontro-azul` | 22 | no galho |
+| Bico-chato-de-orelha-preta | *Tolmomyias sulphurescens* | `bico-chato-de-orelha-preta` | 24 | no galho |
+| Tiziu | *Volatinia jacarina* | `tiziu` | 22 | no galho |
 
 ## Estrutura dos modelos
 
@@ -105,7 +126,7 @@ Execute os comandos na raiz do repositório.
 - `python3 aves/conferir_blender.py --so-conferir` valida os modelos com `bpy` 4.5. Para gerar um arquivo editável, use `python3 aves/conferir_blender.py bem-te-vi`. Isso substitui o arquivo da espécie em [blender](blender/).
 - Com a galeria local em execução, Chrome e ImageMagick instalados, use `node aves/fotos.mjs saida.png '[{"a":"bem-te-vi","cam":[0.9,0.12,0.1,0,0.045,0],"fov":18}]'` para gerar uma imagem.
 
-Para recriar os quatro efeitos sintéticos, execute `node aves/gerador/efeitos.mjs` com FFmpeg instalado. Para gerar uma versão compacta de um modelo, use `node aves/gerador/gerar.mjs bem-te-vi --compacto` com ImageMagick e gltfpack. O resultado fica em `public/compactos/`.
+Para recriar os seis efeitos sintéticos, execute `node aves/gerador/efeitos.mjs` com FFmpeg instalado. Para gerar uma versão compacta de um modelo, use `node aves/gerador/gerar.mjs bem-te-vi --compacto` com ImageMagick e gltfpack. O resultado fica em `public/compactos/`.
 
 Para modelar outra espécie, consulte o exemplo do [sabiá-laranjeira](especies/sabia-laranjeira.mjs) e o [molde](gerador/molde.mjs). O perfil usa 16 pontos no dorso e 16 no ventre. Para as espécies com gravação, [silabas.json](sons/silabas.json) contém os tempos usados na animação do bico.
 

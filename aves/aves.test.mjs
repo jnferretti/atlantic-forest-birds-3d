@@ -26,6 +26,27 @@ const ANDA={'quero-quero':.08,'garca-branca-grande':.08,'asa-branca':.08,'canari
 const PULA=['canario-da-terra', 'pardal', 'sabia-laranjeira', 'tico-tico']; // andam aos pulos, com os dois pés juntos no ar
 // Valores de projeto em milímetros para os perfis estimados.
 const medidas={
+  'beija-flor-rajado':[72, 51, 10],
+  'mariquita':[52, 38],
+  'urubu-de-cabeca-vermelha':[495, 257],
+  'maitaca-verde':[183, 91, 12, 2],
+  'pia-cobra':[55, 54],
+  'surucua-grande':[142, 164, 12, 2],
+  'pica-pau-anao-de-coleira':[48, 29, 12, 2],
+  'beija-flor-de-fronte-violeta':[54, 39, 10],
+  'capitao-de-saira':[95, 84],
+  'miudinho':[40, 22],
+  'arapacu-rajado':[84, 81],
+  'sabia-una':[111, 87],
+  'garrinchao-de-bico-grande':[61, 59],
+  'ferro-velho':[63, 37],
+  'chorozinho-de-asa-vermelha':[58, 52],
+  'papa-taoca-do-sul':[76, 74],
+  'chocao-carijo':[93, 92],
+  'pichorore':[56, 82, 8],
+  'sanhaco-de-encontro-azul':[96, 72],
+  'bico-chato-de-orelha-preta':[65, 55],
+  'tiziu':[54, 44],
   'garca-branca-pequena':[250,90], 'garca-azul':[260,95], savacu:[290,110], guara:[294,104],
   socozinho:[175,63], 'martim-pescador-grande':[191,116], 'martim-pescador-verde':[128,81],
   'martim-pescador-pequeno':[81,56], 'pula-pula-ribeirinho':[64,56], tapicuru:[244,88],
@@ -34,8 +55,8 @@ const medidas={
   'saira-militar':[67,49], 'sabia-coleira':[109,87], 'sai-azul':[61,43],
   'gaturamo-verdadeiro':[62,34], 'teque-teque':[44,32], 'pula-pula':[56,52]
 };
-for(const [k,[asa,cauda]] of Object.entries(medidas))M[k]={asa:asa/1000,cauda:cauda/1000,dedosTras:1,ret:12};
-for(const k of ['garca-branca-pequena','garca-azul','savacu','guara','socozinho','pula-pula-ribeirinho',
+for(const [k,[asa,cauda,ret=12,dedosTras=1]] of Object.entries(medidas))M[k]={asa:asa/1000,cauda:cauda/1000,dedosTras,ret};
+for(const k of ['urubu-de-cabeca-vermelha','garca-branca-pequena','garca-azul','savacu','guara','socozinho','pula-pula-ribeirinho',
   'tapicuru','jacana','saracura-do-mato','chupim','sabia-poca','sabia-coleira'])ANDA[k]=.08;
 PULA.push('sabia-poca','sabia-coleira');
 
@@ -99,9 +120,15 @@ test('todas as espécies têm áudio creditado e os novos clipes acompanham o tr
     const mp3=arquivo('sons/'+k+'.mp3');
     assert.ok(mp3.length>1024&&creditos.includes('sons/'+k+'.mp3'),k);
     assert.ok(fontes[k]?.comercial && ['CC BY 4.0','CC0 1.0'].includes(fontes[k].licenca),k);
-    assert.equal(!!fontes[k].sintetico,['guara','tapicuru','sai-azul','saira-militar'].includes(k),k);
+    assert.equal(!!fontes[k].sintetico,['guara','tapicuru','sai-azul','saira-militar','urubu-de-cabeca-vermelha','sanhaco-de-encontro-azul'].includes(k),k);
+    const {autor,fonte,licenca,sintetico}=fontes[k];
+    const linhas=creditos.split('\n').filter(l=>l.startsWith('| sons/'+k+'.mp3 |'));
+    assert.equal(linhas.length,1,k);
+    const [, ,credito,termos,origem]=linhas[0].split('|').map(t=>t.trim());
+    assert.equal(credito,autor,k);
+    assert.ok(termos.includes(licenca),k);
+    assert.ok(origem.includes(fonte) || (sintetico && origem.includes('(gerador/efeitos.mjs)')),k);
     if(!(k in medidas))continue;
-    assert.ok(fontes[k].autor&&fontes[k].fonte&&fontes[k].licenca,k);
     const {dur,s}=silabas[k];
     assert.ok(s.length&&s.every(([a,b,q])=>a>=0&&a<b&&b<=dur&&q>0&&q<=1),k);
     const {J}=ler(k);
@@ -109,4 +136,73 @@ test('todas as espécies têm áudio creditado e os novos clipes acompanham o tr
     const fim=Math.max(...canto.samplers.map(s=>J.accessors[s.input].max[0]));
     assert.ok(Math.abs(fim-dur)<.03,k+' '+fim+' / '+dur);
   }
+});
+
+test('garça-branca-pequena mantém dedos amarelos e tarso escuro',async()=>{
+  const {perna}= (await import('./especies/garca-branca-pequena.mjs')).default;
+  const [r,g,b]=perna.corDedo();
+  assert.ok(r>.8 && g>.45 && b<.08);
+  assert.ok(perna.cor(.5,{y:1}).every(v=>v<.06));
+});
+
+test('tangará tem dorso azul e retrizes centrais levemente alongadas',async()=>{
+  const {pluma,cauda}= (await import('./especies/tangara.mjs')).default;
+  const [r,g,b]=pluma(5,.3,{x:0,y:0,z:0},0).cor;
+  assert.ok(b>g && g>r && b>.45);
+  const razao=cauda.perfil(0)/cauda.perfil(.2);
+  assert.ok(razao>1.1 && razao<1.25);
+});
+
+test('martim-pescador-pequeno tem pontas claras nas coberteiras',async()=>{
+  const {pintas}= (await import('./especies/martim-pescador-pequeno.mjs')).default;
+  assert.ok(pintas.coberta(0,.94,.15,1,.5).every(v=>v>.9));
+  assert.ok(pintas.coberta(0,.43,.15,1,.5).every(v=>v<.4));
+});
+
+test('o selo de Santa Catarina independe da quantidade de registros municipais',async()=>{
+  const {situacaoSC}=await import('./conservacao.js');
+  const {especies}=await import('./index.js');
+  const vulneraveis=especies.filter(k=>situacaoSC(ler(k).J.nodes.at(-1).extras.cientifico).includes('(VU)'));
+  assert.deepEqual(vulneraveis.sort(),['araponga','guara']);
+  assert.equal(situacaoSC('Nycticorax nycticorax'),'Fora da lista de ameaçadas de SC');
+});
+
+for(const chave of ['arapacu-rajado','pica-pau-anao-de-coleira']){
+  test(chave+': a inclinação no tronco acompanha o pouso e desaparece no voo',async()=>{
+    const {J,ac}=ler(chave);
+    const {mov}= (await import('./especies/'+chave+'.mjs')).default;
+    assert.equal(J.nodes.at(-1).extras.tronco,mov.tronco);
+    const inclinacao=(nome,osso='raiz')=>{
+      const a=J.animations.find(c=>c.name===nome);
+      const c=a.channels.find(c=>c.target.path==='rotation'&&J.nodes[c.target.node].name===osso);
+      const {v}=ac(a.samplers[c.sampler].output);
+      return [0,v.length-4].map(i=>-360*Math.atan2(v[i],v[i+3])/Math.PI);
+    };
+    const perto=(a,b)=>assert.ok(Math.abs(a-b)<.01, a+' ≠ '+b);
+    for(const clip of ['repouso','canto']){
+      inclinacao(clip).forEach(v=>perto(v,mov.apoio));
+      inclinacao(clip,'pe_e').forEach(v=>perto(v+mov.apoio,mov.tronco));
+    }
+    for(const clip of ['voo','planeio'])inclinacao(clip).forEach(v=>perto(v,0));
+    const [a,b]=inclinacao('decolagem'),[c,d]=inclinacao('pouso');
+    perto(a,mov.apoio);perto(b,0);perto(c,0);perto(d,mov.apoio);
+  });
+}
+
+test('surucuá mantém a cobertura azul do ombro sem tingir o ventre',async()=>{
+  const {pluma}=(await import('./especies/surucua-grande.mjs')).default;
+  for(const k of [4.6,5.5,6.4]){
+    const [r,g,b]=pluma(k,1.74,{x:0,y:0,z:0},0).cor;
+    assert.ok(b>g&&b>r);
+    const [vr,vg,vb]=pluma(k,2.6,{x:0,y:0,z:0},0).cor;
+    assert.ok(vr>vg&&vg>vb);
+  }
+});
+
+test('pica-pau usa faixas contínuas e transições graduais no peito',async()=>{
+  const {pluma,desenho}= (await import('./especies/pica-pau-anao-de-coleira.mjs')).default;
+  assert.ok(desenho(5,2.5)&&!desenho(5,.8));
+  const cores=Array.from({length:41},(_,i)=>pluma(5,2.5,{x:0,y:i/88,z:0},0).cor[0]);
+  assert.ok(Math.min(...cores)<.04&&Math.max(...cores)>.75);
+  assert.ok(cores.some(v=>v>.2&&v<.6));
 });

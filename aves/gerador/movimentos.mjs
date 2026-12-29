@@ -10,7 +10,7 @@ export function criarPose(A){
     const corpoQ=ax(Y,p.guina).multiply(ax(X,p.inclina)).multiply(ax(Z,p.rola));q[ix.corpo]=corpoQ;t[ix.corpo].y+=p.sobe;t[ix.corpo].z+=p.frente;s[ix.peito]=1+p.sopro*.012;
     const[cy,cp,cr]=p.cab,pes_=[['pescoco1',.28],['pescoco2',.32],['cabeca',.40]];for(const[n,w]of pes_){q[ix[n]]=ax(Y,cy*w).multiply(ax(X,cp*w)).multiply(ax(Z,cr*w));}
     // Em voo o urubu estende a base do pescoço sem apontar o bico para baixo.
-    if(E.mov.pescoco&&p.patas){
+    if(E.mov?.pescoco&&p.patas){
       const ang=E.mov.pescoco*p.patas;
       q[ix.pescoco1].multiply(ax(X,ang));
       q[ix.cabeca].multiply(ax(X,-ang));
@@ -35,6 +35,12 @@ export function criarPose(A){
         t[T].copy(K);q[T]=ax(X,g1/R);q[ix['tarso'+sf]]=ax(X,(g2-g1)/R);q[ix['pe'+sf]]=ax(X,(F.giro||0)-g2/R);
         for(const D of pes[sf].dedos)for(let k=0;k<3;k++)q[ix[D.nomes[k]]]=ax(X,(F.dedos||0)*(D.sent>0?1:-1)*(k?1:.35)-(k===1&&D.sent>0?F.plano||0:0));continue;}
       for(const D of pes[sf].dedos)for(let k=0;k<3;k++){const g=-D.sent*D.ang/R*(k?1:.5);q[ix[D.nomes[k]]]=ax(X,g*p.dedos);}}
+    // O apoio inclinado se desfaz quando a ave recolhe as pernas para voar.
+    if(E.mov?.tronco){
+      const apoio=1-p.patas;
+      q[ix.raiz]=ax(X,-E.mov.apoio*apoio);
+      for(const lado of ['_e','_d'])q[ix['pe'+lado]].multiply(ax(X,(E.mov.apoio-E.mov.tronco)*apoio));
+    }
     return{q,t,s};};
 }
 const passo=(T,t,d=.09)=>{let r=T[0].slice(1);for(let i=1;i<T.length;i++){const k=sm(T[i][0],T[i][0]+d,t);r=r.map((v,j)=>v+(T[i][j+1]-v)*k);}return r;};

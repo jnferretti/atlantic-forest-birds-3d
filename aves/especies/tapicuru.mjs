@@ -1,7 +1,7 @@
 // Adulto. Perfil esquemático em centímetros, medidas estimadas em milímetros.
 import {molde,c,s,mix,sm,lisa,rampa} from '../gerador/molde.mjs';
 const escala=0.83, ponto=([x,y])=>[x*escala,-y*escala];
-const manto=0x162529, ventre=0x19191e, face=0xb34737;
+const manto=0x162529, ventre=0x19191e, face=0x99534e;
 const pena=lisa(manto,0x284039);
 // A curvatura aumenta no terço distal. As duas metades acompanham a mesma linha de oclusão.
 function arco(superior){
@@ -19,15 +19,16 @@ const ave=molde({
   V:[[-16,17],[-13,16],[-9,15],[-5,14],[-1,14],[3,14.5],[7,16],[10,19],[12,23],[13,27],[13,30],[13,32.4],[13.7,34],[14.5,35],[15.6,35.6],[16,36],[16.4,36.2]].map(ponto),
   olho:{p:ponto([13.65,37.65]),r:0.46,pele:face,iris:[0x5d261b,0xa64a28],pupila:.47},
   bico:{cima:ponto([16.4,38.1]),boca:ponto([16.4,37]),baixo:ponto([16.4,36.2]),ponta:ponto([28,31.7]),
-    maxila:arco(true),mandibula:arco(false),narina:{s:.16,v:.68},cor:x=>mix(c(0xbd8265),c(0xe7cfa7),sm(.06,.65,x))},
+    maxila:arco(true),mandibula:arco(false),narina:{s:.16,v:.68},cor:x=>mix(c(0xb67469),c(0xd6ab90),sm(.06,.65,x))},
   cor:({k,t,r})=>{
-    if(k>12.5 && t>0.42 && t<2.48)return {cor:face,L:0};
+    const pele=sm(13.15,14.1,k+.16*r)*sm(.72,1.02,t)*sm(2.18,1.84,t);
+    if(pele>0)return {cor:mix(c(manto),c(face),pele),L:.45*(1-pele)};
     return {cor:mix(c(manto),c(ventre),sm(.7,2,t)*.8+.15*r),L:k>9?.8:1};
   },
   asa:{punho:ponto([6,21]),ponta:ponto([-23,16]),externas:4,maior:manto,media:0x203633,menor:manto,forro:ventre,braco:c(manto)},
   cauda:{base:ponto([-11,18]),ponta:ponto([-21,15]),perfil:m=>1-.006*m*m,larg:2},
   pintas:{primaria:lisa(0x11151d,0x232434),primariaFora:lisa(0x13151f,0x252336),secundaria:pena,terciaria:pena,retriz:pena,coberta:rampa(.78)},
-  perna:{calcao:ventre,cor:[0x833841,0xc9776d],dedos:.69,grosso:.85,penas:.38,incl:16,x:.72},
+  perna:{calcao:ventre,cor:[0x653737,0x9e5d57],dedos:.69,grosso:.85,penas:.38,incl:16,x:.72},
   recolhe:[24,11,78],mov:{incl:19,cab:-19,pescoco:30,hz:4.1,amp:43,flaps:5,ciclos:6},
   anda:{dur:0.84,larg:9,apoio:.65,ergue:3.2,baixa:1.45,incl:7,cabeca:1.35,rolo:35},
   canto:{dur:2.4,incl:6,s:[[.12,.32,.75],[.51,.79,.95],[1.52,1.77,.8]]},

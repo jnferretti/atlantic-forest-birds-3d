@@ -16,9 +16,11 @@ Exemplo para uma adaptação de um modelo
 
 ## Gravações, medidas e referências
 
-- Os efeitos sintéticos de guará, saí-azul, saíra-militar e tapicuru são criações originais de Garuva 3D sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [O catálogo de áudio](sons/fontes.json) informa autoria, origem e licença por arquivo.
+- Os efeitos sintéticos de guará, saí-azul, saíra-militar, tapicuru, urubu-de-cabeça-vermelha e sanhaço-de-encontro-azul são criações originais de Garuva 3D sob [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [O catálogo de áudio](sons/fontes.json) informa autoria, origem e licença por arquivo.
 - Cada gravação em `sons/` mantém a licença indicada nos [créditos por arquivo](CREDITOS.md#sons). Para as gravações [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), preserve o autor, a origem, a licença e o histórico de edições. Registre também suas alterações. Para as gravações [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), o crédito é facultativo.
 - As medidas do AVONET têm [atribuição própria](CREDITOS.md#medidas). As fotos consultadas como referência pertencem aos respectivos autores e não integram a distribuição.
 - O [inventário regional](../docs/aves/README.md) documenta separadamente as fontes e as licenças dos registros de ocorrência.
+
+Os fundos da galeria foram gerados com a ferramenta de imagens da OpenAI e convertidos em WebP. Consulte os [termos da OpenAI](https://openai.com/policies/terms-of-use/). Os pacotes de modelos para o jogo não precisam dos fundos.
 
 Ao distribuir a coleção completa, inclua este guia, os arquivos de licença e [CREDITOS.md](CREDITOS.md).

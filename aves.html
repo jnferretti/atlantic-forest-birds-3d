@@ -25,63 +25,86 @@ dt{font-size:12px;color:var(--cinza)}dd{margin:0;font-size:19px;font-weight:350;
 #qual button{white-space:normal;max-width:100%}
 #ficha dl:has(>div:last-child:nth-child(3)){grid-template-columns:repeat(3,1fr)}
 @media(max-width:820px){#abre{min-width:0}#ficha h2{overflow-wrap:anywhere}}
+#ficha{max-height:calc(100dvh - 136px);overflow:auto}
+#ficha dl:empty{display:none}
+#ficha p{margin-bottom:0}#ficha dl{margin-top:14px}
+#conservacao{font-size:13px;margin-top:12px}
+#conservacao summary{cursor:pointer;list-style:none}
+#conservacao summary::-webkit-details-marker{display:none}
+#conservacao strong{display:inline-block;border-radius:14px;background:#eeeae1;padding:4px 10px;font-weight:550;font-size:12px}
+#conservacao.vulneravel strong{background:#ffe2a1;color:#743608}
+#conservacao span,#conservacao small{display:block;margin:6px 0;font-size:13px}
+#conservacao span::after{content:' ▾'}#conservacao[open] span::after{content:' ▴'}
+#conservacao a{color:#285542}
+@media(max-width:820px){#ficha{max-height:42dvh}#conservacao{margin-top:6px}#conservacao span{margin-bottom:0}}
 </style>
 <div id="palco"></div><div id="aviso" role="status">Carregando a ave…</div>
 <header><h1 class="cartao">Aves de Garuva</h1><div class="cartao grupo"><button id="volta" aria-label="Ave anterior">←</button><button id="abre" popovertarget="qual"></button><button id="segue" aria-label="Próxima ave">→</button></div></header>
 <div class="cartao" id="qual" popover aria-label="Escolher a ave"><h3>Nas árvores e nos fios</h3><div><button data-a="tie-preto">Tiê-preto</button><button data-a="bem-te-vi">Bem-te-vi</button><button data-a="saira-sete-cores">Saíra-sete-cores</button><button data-a="bentevizinho-de-penacho-vermelho">Bentevizinho-de-penacho-vermelho</button><button data-a="cambacica">Cambacica</button><button data-a="guaxe">Guaxe</button><button data-a="periquito-verde">Periquito-verde</button><button data-a="gaviao-carijo">Gavião-carijó</button><button data-a="corruira">Corruíra</button><button data-a="gralha-azul">Gralha-azul</button><button data-a="suiriri">Suiriri</button><button data-a="tie-sangue">Tiê-sangue</button><button data-a="sanhaco-cinzento">Sanhaço-cinzento</button><button data-a="tucano-de-bico-verde">Tucano-de-bico-verde</button></div><h3>No chão</h3><div><button data-a="canario-da-terra">Canário-da-terra</button><button data-a="quero-quero">Quero-quero</button><button data-a="urubu-preto">Urubu-preto</button><button data-a="sabia-laranjeira">Sabiá-laranjeira</button><button data-a="rolinha-roxa">Rolinha-roxa</button><button data-a="tico-tico">Tico-tico</button><button data-a="joao-de-barro">João-de-barro</button><button data-a="asa-branca">Asa-branca</button><button data-a="pardal">Pardal</button></div><h3>Na beira da água</h3><div><button data-a="lavadeira-mascarada">Lavadeira-mascarada</button><button data-a="garca-branca-grande">Garça-branca-grande</button></div>
 <p id="creditoSom"></p><small>Registros e dias de observação em Garuva segundo o GBIF. A quantidade varia com o esforço de observação.</small><nav style="display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:14px">
 <a id="baixar" download>Baixar GLB</a><a href="https://github.com/jnferretti/atlantic-forest-birds-3d">GitHub</a>
-<a href="https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/CREDITOS.md">Créditos</a><a href="https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/LICENSING.md">Licenças</a></nav></div>
-<section class="cartao" id="ficha" aria-live="polite"><h2></h2><i></i><p></p><dl></dl></section>
+<a href="./CREDITOS.txt" download="CREDITOS.txt">Créditos</a><a href="./aves/LICENSING.md" download="LICENSING.md">Licenças</a></nav></div>
+<section class="cartao" id="ficha" aria-live="polite"><h2></h2><i></i>
+<details id="conservacao">
+  <summary><strong></strong><span></span></summary>
+  <small></small>
+  <small>O selo indica apenas se a espécie consta na lista estadual de ameaçadas. Uma espécie fora da lista ainda pode correr risco.</small>
+  <a target="_blank" rel="noopener">CONSEMA 315/2026 · Anexo I</a>
+</details><p></p><dl></dl></section>
 <div class="cartao grupo" id="detalhe" role="group" aria-label="Nível de detalhe"><span></span><button data-n="0">Perto</button><button data-n="1">Médio</button><button data-n="2">Longe</button></div>
 <div class="cartao grupo" id="acoes"><button id="canta">Cantar</button><button id="anda" aria-pressed="false" hidden>Andar</button><button id="plana" aria-pressed="false">Asas abertas</button><button id="voa" class="forte">Voar</button></div>
 <script type="module">
 import fontes from './aves/sons/fontes.json';
-import {incluirFichas} from './aves/fichas.js';
+import {incluirFichas,mostrarConservacao} from './aves/fichas.js';
 import {portes} from './aves/ambientes.js';
 import {baixio,fundoNatural} from './aves/cena.js';
 import * as THREE from 'three';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {carregarAve} from './aves/index.js';import {ambiente,galho,chao} from './aves/cena.js';
-const FICHA={'bem-te-vi':{n:'Bem-te-vi',c:'Pitangus sulphuratus',t:'Canta o próprio nome. A coroa amarela fica quase escondida entre as penas pretas do alto da cabeça.',m:[['Asa','11,2 cm'],['Bico','2,9 cm'],['Cauda','8,5 cm'],['Peso','63 g'],['Tarso','2,6 cm'],['Registros aqui','56']]},
-'tucano-de-bico-verde':{n:'Tucano-de-bico-verde',c:'Ramphastos dicolorus',t:'Come os frutos da palmeira-juçara. Tem dois dedos para a frente e dois para trás, bons para agarrar galhos.',m:[['Asa','19,2 cm'],['Bico','10,4 cm'],['Cauda','18,1 cm'],['Peso','331 g'],['Tarso','4,6 cm'],['Registros aqui','21']]},
-'saira-sete-cores':{n:'Saíra-sete-cores',c:'Tangara seledon',t:'Anda em bandos pelas copas atrás de frutinhas. O laranja do dorso aparece melhor quando ela vira de costas.',m:[['Asa','6,4 cm'],['Bico','1,2 cm'],['Cauda','4,8 cm'],['Peso','19 g'],['Tarso','1,6 cm'],['Registros aqui','46']]},
-'quero-quero':{n:'Quero-quero',c:'Vanellus chilensis',t:'Vive nos gramados e grita quando alguém chega perto. Tem um esporão vermelho em cada asa, à mostra quando ele a abre.',m:[['Asa','22,6 cm'],['Bico','3,5 cm'],['Cauda','10,1 cm'],['Peso','327 g'],['Tarso','7,5 cm'],['Registros aqui','52']]},
-'garca-branca-grande':{n:'Garça-branca-grande',c:'Ardea alba',t:'Pesca parada na beira da água e dá o bote com o pescoço. No voo, recolhe o pescoço em S e estica as pernas para trás.',m:[['Asa','37,9 cm'],['Bico','12,6 cm'],['Cauda','14,1 cm'],['Peso','871 g'],['Tarso','14,2 cm'],['Registros aqui','22']]},
-'canario-da-terra':{n:'Canário-da-terra',c:'Sicalis flaveola',t:'Procura sementes no chão, quase sempre em grupo. O macho é bem amarelo, com a testa laranja.',m:[['Asa', '7,0 cm'], ['Bico', '1,1 cm'], ['Cauda', '5,3 cm'], ['Peso', '17 g'], ['Tarso', '2,0 cm'], ['Registros aqui', '58']]},
-'rolinha-roxa':{n:'Rolinha-roxa',c:'Columbina talpacoti',t:'A pombinha mais comum das calçadas. Anda em casal e levanta voo com um estalo de asas.',m:[['Asa', '8,7 cm'], ['Bico', '1,4 cm'], ['Cauda', '6,6 cm'], ['Peso', '46 g'], ['Tarso', '1,6 cm'], ['Registros aqui', '39']]},
-'pardal':{n:'Pardal',c:'Passer domesticus',t:'Veio da Europa e vive onde tem gente. Este é o macho, com o babador preto.',m:[['Asa', '7,5 cm'], ['Bico', '1,4 cm'], ['Cauda', '5,7 cm'], ['Peso', '27 g'], ['Tarso', '1,8 cm'], ['Registros aqui', '20']]},
-'tico-tico':{n:'Tico-tico',c:'Zonotrichia capensis',t:'Tem um topete listrado e cisca o chão com os dois pés ao mesmo tempo.',m:[['Asa', '6,4 cm'], ['Bico', '1,4 cm'], ['Cauda', '5,9 cm'], ['Peso', '20 g'], ['Tarso', '2,4 cm'], ['Registros aqui', '34']]},
-'sabia-laranjeira':{n:'Sabiá-laranjeira',c:'Turdus rufiventris',t:'Ave símbolo do Brasil. Canta antes do sol nascer, sobretudo na primavera.',m:[['Asa', '11,6 cm'], ['Bico', '2,5 cm'], ['Cauda', '10,2 cm'], ['Peso', '69 g'], ['Tarso', '3,3 cm'], ['Registros aqui', '47']]},
-'joao-de-barro':{n:'João-de-barro',c:'Furnarius rufus',t:'Constrói a casa com barro e palha. O casal canta junto, em dueto.',m:[['Asa', '9,6 cm'], ['Bico', '2,3 cm'], ['Cauda', '6,7 cm'], ['Peso', '46 g'], ['Tarso', '3,1 cm'], ['Registros aqui', '29']]},
-'asa-branca':{n:'Asa-branca',c:'Patagioenas picazuro',t:'Uma das maiores pombas do Brasil. A faixa branca da asa aparece no voo.',m:[['Asa', '21,8 cm'], ['Bico', '2,5 cm'], ['Cauda', '13,2 cm'], ['Peso', '280 g'], ['Tarso', '3 cm'], ['Registros aqui', '25']]},
-'urubu-preto':{n:'Urubu-preto',c:'Coragyps atratus',t:'Plana em círculos no ar quente. De perto, a cabeça é cinza e sem penas, e a ponta da asa é clara.',m:[['Asa', '41 cm'], ['Bico', '6 cm'], ['Cauda', '18 cm'], ['Peso', '1,9 kg'], ['Tarso', '7,6 cm'], ['Registros aqui', '51']]},
-'lavadeira-mascarada':{n:'Lavadeira-mascarada',c:'Fluvicola nengeta',t:'Vive perto da água, onde caça insetos no chão. Leva o nome da faixa preta que cruza o olho.',m:[['Asa', '7,1 cm'], ['Bico', '1,8 cm'], ['Cauda', '6,4 cm'], ['Peso', '21 g'], ['Tarso', '2,2 cm'], ['Registros aqui', '26']]},
-'tie-preto':{n:'Tiê-preto',c:'Tachyphonus coronatus',t:'O macho parece todo preto e esconde uma risca vermelha no alto da cabeça. A fêmea, que não está aqui, é marrom.',m:[['Asa', '8,4 cm'], ['Bico', '1,9 cm'], ['Cauda', '7,7 cm'], ['Peso', '29 g'], ['Tarso', '2,2 cm'], ['Registros aqui', '57']]},
-'tie-sangue':{n:'Tiê-sangue',c:'Ramphocelus bresilia',t:'Só vive na Mata Atlântica. O macho é vermelho com asas pretas; a fêmea, que não está aqui, é marrom.',m:[['Asa', '8,2 cm'], ['Bico', '1,8 cm'], ['Cauda', '8,0 cm'], ['Peso', '33 g'], ['Tarso', '2,1 cm'], ['Registros aqui', '29']]},
-'cambacica':{n:'Cambacica',c:'Coereba flaveola',t:'Fura as flores com o bico curvo para beber o néctar. Costuma visitar bebedouros de beija-flor.',m:[['Asa', '5,5 cm'], ['Bico', '1,3 cm'], ['Cauda', '3,4 cm'], ['Peso', '10 g'], ['Tarso', '1,7 cm'], ['Registros aqui', '43']]},
-'corruira':{n:'Corruíra',c:'Troglodytes musculus',t:'Pequena e de canto forte. Faz ninho em qualquer buraco, até em telhado e caixa de luz.',m:[['Asa', '5,1 cm'], ['Bico', '1,6 cm'], ['Cauda', '4,1 cm'], ['Peso', '11 g'], ['Tarso', '2,0 cm'], ['Registros aqui', '39']]},
-'sanhaco-cinzento':{n:'Sanhaço-cinzento',c:'Thraupis sayaca',t:'Frequenta mamoeiros e outras fruteiras dos quintais. A asa é mais azul que o corpo.',m:[['Asa', '9,0 cm'], ['Bico', '1,6 cm'], ['Cauda', '6,6 cm'], ['Peso', '33 g'], ['Tarso', '2,0 cm'], ['Registros aqui', '24']]},
-'periquito-verde':{n:'Periquito-verde',c:'Brotogeris tirica',t:'Voa em bandos barulhentos pela cidade. Dois dedos para a frente e dois para trás seguram bem o galho.',m:[['Asa', '11,3 cm'], ['Bico', '2,2 cm'], ['Cauda', '10,6 cm'], ['Peso', '63 g'], ['Tarso', '1,2 cm'], ['Registros aqui', '41']]},
-'bentevizinho-de-penacho-vermelho':{n:'Bentevizinho-de-penacho-vermelho',c:'Myiozetetes similis',t:'Parece um bem-te-vi menor, de bico curto. O penacho vermelho quase nunca aparece.',m:[['Asa', '8,7 cm'], ['Bico', '1,7 cm'], ['Cauda', '6,9 cm'], ['Peso', '28 g'], ['Tarso', '2,0 cm'], ['Registros aqui', '46']]},
-'suiriri':{n:'Suiriri',c:'Tyrannus melancholicus',t:'Fica no fio ou na ponta do galho e sai para pegar insetos no ar.',m:[['Asa', '10,9 cm'], ['Bico', '2,4 cm'], ['Cauda', '9,2 cm'], ['Peso', '37 g'], ['Tarso', '1,9 cm'], ['Registros aqui', '38']]},
-'gralha-azul':{n:'Gralha-azul',c:'Cyanocorax caeruleus',t:'Enterra pinhões e ajuda a plantar araucárias. Anda em grupos que conversam o tempo todo.',m:[['Asa', '19,6 cm'], ['Bico', '4,3 cm'], ['Cauda', '16,4 cm'], ['Peso', '272 g'], ['Tarso', '5,1 cm'], ['Registros aqui', '39']]},
-'guaxe':{n:'Guaxe',c:'Cacicus haemorrhous',t:'Tece ninhos compridos, pendurados lado a lado. O vermelho das costas aparece no voo.',m:[['Asa', '16,2 cm'], ['Bico', '3,4 cm'], ['Cauda', '10,1 cm'], ['Peso', '84 g'], ['Tarso', '3 cm'], ['Registros aqui', '42']]},
-'gaviao-carijo':{n:'Gavião-carijó',c:'Rupornis magnirostris',t:'O gavião mais visto nas cidades. Vigia do alto de um poste e grita ao voar.',m:[['Asa', '22,1 cm'], ['Bico', '2,6 cm'], ['Cauda', '15,9 cm'], ['Peso', '270 g'], ['Tarso', '6,2 cm'], ['Registros aqui', '40']]}};
+const FICHA={'bem-te-vi':{n:'Bem-te-vi',c:'Pitangus sulphuratus',t:'Canta o próprio nome. A coroa amarela fica quase escondida entre as penas pretas do alto da cabeça.',m:[['Asa','11,2 cm'],['Bico','2,9 cm'],['Cauda','8,5 cm'],['Peso','63 g'],['Tarso','2,6 cm']]},
+'tucano-de-bico-verde':{n:'Tucano-de-bico-verde',c:'Ramphastos dicolorus',t:'Come os frutos da palmeira-juçara. Tem dois dedos para a frente e dois para trás, bons para agarrar galhos.',m:[['Asa','19,2 cm'],['Bico','10,4 cm'],['Cauda','18,1 cm'],['Peso','331 g'],['Tarso','4,6 cm']]},
+'saira-sete-cores':{n:'Saíra-sete-cores',c:'Tangara seledon',t:'Anda em bandos pelas copas atrás de frutinhas. O laranja do dorso aparece melhor quando ela vira de costas.',m:[['Asa','6,4 cm'],['Bico','1,2 cm'],['Cauda','4,8 cm'],['Peso','19 g'],['Tarso','1,6 cm']]},
+'quero-quero':{n:'Quero-quero',c:'Vanellus chilensis',t:'Vive nos gramados e grita quando alguém chega perto. Tem um esporão vermelho em cada asa, à mostra quando ele a abre.',m:[['Asa','22,6 cm'],['Bico','3,5 cm'],['Cauda','10,1 cm'],['Peso','327 g'],['Tarso','7,5 cm']]},
+'garca-branca-grande':{n:'Garça-branca-grande',c:'Ardea alba',t:'Pesca parada na beira da água e dá o bote com o pescoço. No voo, recolhe o pescoço em S e estica as pernas para trás.',m:[['Asa','37,9 cm'],['Bico','12,6 cm'],['Cauda','14,1 cm'],['Peso','871 g'],['Tarso','14,2 cm']]},
+'canario-da-terra':{n:'Canário-da-terra',c:'Sicalis flaveola',t:'Procura sementes no chão, quase sempre em grupo. O macho é bem amarelo, com a testa laranja.',m:[['Asa', '7,0 cm'], ['Bico', '1,1 cm'], ['Cauda', '5,3 cm'], ['Peso', '17 g'], ['Tarso', '2,0 cm']]},
+'rolinha-roxa':{n:'Rolinha-roxa',c:'Columbina talpacoti',t:'A pombinha mais comum das calçadas. Anda em casal e levanta voo com um estalo de asas.',m:[['Asa', '8,7 cm'], ['Bico', '1,4 cm'], ['Cauda', '6,6 cm'], ['Peso', '46 g'], ['Tarso', '1,6 cm']]},
+'pardal':{n:'Pardal',c:'Passer domesticus',t:'Veio da Europa e vive onde tem gente. Este é o macho, com o babador preto.',m:[['Asa', '7,5 cm'], ['Bico', '1,4 cm'], ['Cauda', '5,7 cm'], ['Peso', '27 g'], ['Tarso', '1,8 cm']]},
+'tico-tico':{n:'Tico-tico',c:'Zonotrichia capensis',t:'Tem um topete listrado e cisca o chão com os dois pés ao mesmo tempo.',m:[['Asa', '6,4 cm'], ['Bico', '1,4 cm'], ['Cauda', '5,9 cm'], ['Peso', '20 g'], ['Tarso', '2,4 cm']]},
+'sabia-laranjeira':{n:'Sabiá-laranjeira',c:'Turdus rufiventris',t:'Ave símbolo do Brasil. Canta antes do sol nascer, sobretudo na primavera.',m:[['Asa', '11,6 cm'], ['Bico', '2,5 cm'], ['Cauda', '10,2 cm'], ['Peso', '69 g'], ['Tarso', '3,3 cm']]},
+'joao-de-barro':{n:'João-de-barro',c:'Furnarius rufus',t:'Constrói a casa com barro e palha. O casal canta junto, em dueto.',m:[['Asa', '9,6 cm'], ['Bico', '2,3 cm'], ['Cauda', '6,7 cm'], ['Peso', '46 g'], ['Tarso', '3,1 cm']]},
+'asa-branca':{n:'Asa-branca',c:'Patagioenas picazuro',t:'Uma das maiores pombas do Brasil. A faixa branca da asa aparece no voo.',m:[['Asa', '21,8 cm'], ['Bico', '2,5 cm'], ['Cauda', '13,2 cm'], ['Peso', '280 g'], ['Tarso', '3 cm']]},
+'urubu-preto':{n:'Urubu-preto',c:'Coragyps atratus',t:'Plana em círculos no ar quente. De perto, a cabeça é cinza e sem penas, e a ponta da asa é clara.',m:[['Asa', '41 cm'], ['Bico', '6 cm'], ['Cauda', '18 cm'], ['Peso', '1,9 kg'], ['Tarso', '7,6 cm']]},
+'lavadeira-mascarada':{n:'Lavadeira-mascarada',c:'Fluvicola nengeta',t:'Vive perto da água, onde caça insetos no chão. Leva o nome da faixa preta que cruza o olho.',m:[['Asa', '7,1 cm'], ['Bico', '1,8 cm'], ['Cauda', '6,4 cm'], ['Peso', '21 g'], ['Tarso', '2,2 cm']]},
+'tie-preto':{n:'Tiê-preto',c:'Tachyphonus coronatus',t:'O macho parece todo preto e esconde uma risca vermelha no alto da cabeça. A fêmea, que não está aqui, é marrom.',m:[['Asa', '8,4 cm'], ['Bico', '1,9 cm'], ['Cauda', '7,7 cm'], ['Peso', '29 g'], ['Tarso', '2,2 cm']]},
+'tie-sangue':{n:'Tiê-sangue',c:'Ramphocelus bresilia',t:'Só vive na Mata Atlântica. O macho é vermelho com asas pretas; a fêmea, que não está aqui, é marrom.',m:[['Asa', '8,2 cm'], ['Bico', '1,8 cm'], ['Cauda', '8,0 cm'], ['Peso', '33 g'], ['Tarso', '2,1 cm']]},
+'cambacica':{n:'Cambacica',c:'Coereba flaveola',t:'Fura as flores com o bico curvo para beber o néctar. Costuma visitar bebedouros de beija-flor.',m:[['Asa', '5,5 cm'], ['Bico', '1,3 cm'], ['Cauda', '3,4 cm'], ['Peso', '10 g'], ['Tarso', '1,7 cm']]},
+'corruira':{n:'Corruíra',c:'Troglodytes musculus',t:'Pequena e de canto forte. Faz ninho em qualquer buraco, até em telhado e caixa de luz.',m:[['Asa', '5,1 cm'], ['Bico', '1,6 cm'], ['Cauda', '4,1 cm'], ['Peso', '11 g'], ['Tarso', '2,0 cm']]},
+'sanhaco-cinzento':{n:'Sanhaço-cinzento',c:'Thraupis sayaca',t:'Frequenta mamoeiros e outras fruteiras dos quintais. A asa é mais azul que o corpo.',m:[['Asa', '9,0 cm'], ['Bico', '1,6 cm'], ['Cauda', '6,6 cm'], ['Peso', '33 g'], ['Tarso', '2,0 cm']]},
+'periquito-verde':{n:'Periquito-verde',c:'Brotogeris tirica',t:'Voa em bandos barulhentos pela cidade. Dois dedos para a frente e dois para trás seguram bem o galho.',m:[['Asa', '11,3 cm'], ['Bico', '2,2 cm'], ['Cauda', '10,6 cm'], ['Peso', '63 g'], ['Tarso', '1,2 cm']]},
+'bentevizinho-de-penacho-vermelho':{n:'Bentevizinho-de-penacho-vermelho',c:'Myiozetetes similis',t:'Parece um bem-te-vi menor, de bico curto. O penacho vermelho quase nunca aparece.',m:[['Asa', '8,7 cm'], ['Bico', '1,7 cm'], ['Cauda', '6,9 cm'], ['Peso', '28 g'], ['Tarso', '2,0 cm']]},
+'suiriri':{n:'Suiriri',c:'Tyrannus melancholicus',t:'Fica no fio ou na ponta do galho e sai para pegar insetos no ar.',m:[['Asa', '10,9 cm'], ['Bico', '2,4 cm'], ['Cauda', '9,2 cm'], ['Peso', '37 g'], ['Tarso', '1,9 cm']]},
+'gralha-azul':{n:'Gralha-azul',c:'Cyanocorax caeruleus',t:'Enterra pinhões e ajuda a plantar araucárias. Anda em grupos que conversam o tempo todo.',m:[['Asa', '19,6 cm'], ['Bico', '4,3 cm'], ['Cauda', '16,4 cm'], ['Peso', '272 g'], ['Tarso', '5,1 cm']]},
+'guaxe':{n:'Guaxe',c:'Cacicus haemorrhous',t:'Tece ninhos compridos, pendurados lado a lado. O vermelho das costas aparece no voo.',m:[['Asa', '16,2 cm'], ['Bico', '3,4 cm'], ['Cauda', '10,1 cm'], ['Peso', '84 g'], ['Tarso', '3 cm']]},
+'gaviao-carijo':{n:'Gavião-carijó',c:'Rupornis magnirostris',t:'O gavião mais visto nas cidades. Vigia do alto de um poste e grita ao voar.',m:[['Asa', '22,1 cm'], ['Bico', '2,6 cm'], ['Cauda', '15,9 cm'], ['Peso', '270 g'], ['Tarso', '6,2 cm']]}};
 incluirFichas(FICHA,document.querySelector('#qual'));
 const PORTE={...Object.fromEntries(Object.entries(portes).map(([k,v])=>[k,v[0]])),'canario-da-terra':0.59,'rolinha-roxa':0.74,'pardal':0.65,'tico-tico':0.65,'sabia-laranjeira':1.09,'joao-de-barro':0.83,'asa-branca':1.48,'urubu-preto':3.3,'lavadeira-mascarada':0.65,'tie-preto':0.78,'tie-sangue':0.83,'cambacica':0.50,'corruira':0.52,'sanhaco-cinzento':0.76,'periquito-verde':1.00,'bentevizinho-de-penacho-vermelho':0.76,'suiriri':0.93,'gralha-azul':1.70,'guaxe':1.17,'gaviao-carijo':1.57,'tucano-de-bico-verde':1.85,'saira-sete-cores':.68,'quero-quero':2.15,'garca-branca-grande':4.3},ALTO={'garca-branca-pequena':.093,'garca-azul':.093,savacu:.08,guara:.093,tapicuru:.09,jacana:.08,'urubu-preto':.075,'gaviao-carijo':.05,'garca-branca-grande':.085};
+if(import.meta.env.DEV){
+  const link=document.querySelector('a[download="CREDITOS.txt"]');
+  link.href='./aves/CREDITOS.md';
+  link.download='CREDITOS.md';
+}
 const $=s=>document.querySelector(s),P=new URLSearchParams(location.search),palco=$('#palco'),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const rend=new THREE.WebGLRenderer({antialias:true});rend.setPixelRatio(Math.min(devicePixelRatio,2));rend.shadowMap.enabled=true;rend.shadowMap.type=THREE.PCFShadowMap;rend.toneMapping=THREE.NeutralToneMapping;rend.toneMappingExposure=.95;palco.append(rend.domElement);
 const cena=new THREE.Scene(),cam=new THREE.PerspectiveCamera(24,1,.01,60),luz=ambiente(rend,cena,{fundo:false});
 const fundo=fundoNatural();
 let ambienteAtual=0;
-const urbano=new Set(['chupim','andorinha-grande','coleirinho','sabia-poca','pardal','bem-te-vi','tico-tico','joao-de-barro','quero-quero','canario-da-terra','rolinha-roxa']);
-const bosque=new Set(['sabia-coleira','pula-pula','saracura-do-mato','tangara','teque-teque']);
+const urbano=new Set(['tiziu','urubu-de-cabeca-vermelha','pia-cobra','chupim','andorinha-grande','coleirinho','sabia-poca','pardal','bem-te-vi','tico-tico','joao-de-barro','quero-quero','canario-da-terra','rolinha-roxa']);
+const bosque=new Set(['papa-taoca-do-sul','garrinchao-de-bico-grande','miudinho','pichorore','capitao-de-saira','arapacu-rajado','sabia-coleira','pula-pula','saracura-do-mato','tangara','teque-teque']);
 const umidas=new Set(['garca-branca-pequena','garca-azul','savacu','guara','tapicuru','socozinho','jacana','garca-branca-grande']);
 const ctl=new OrbitControls(cam,palco);ctl.enableDamping=true;ctl.enablePan=false;ctl.maxPolarAngle=2.5;
 let ave,galhos=[],onde=0,vaga=0,som,plan=false,andando=false,esc=1;const alvo=new THREE.Vector3(),antes=new THREE.Vector3(),centro=()=>alvo.set(ave.position.x,ave.position.y+esc*(ALTO[ave.chave]||(plan?.075:.055)),ave.position.z);
 const marca=(g,f)=>document.querySelectorAll(g+' button').forEach(b=>b.setAttribute('aria-pressed',f(b)));
 function mede(){const w=innerWidth,h=innerHeight;rend.setSize(w,h,false);cam.aspect=w/h;cena.background=fundo(ambienteAtual,cam.aspect);const estreito=w<820;cam.setViewOffset(w,h,estreito?0:-w*.07,estreito?h*.06:0,w,h);cam.updateProjectionMatrix();}
 function enquadra(){const d=esc*(innerWidth<820?1.45:.77);ctl.minDistance=esc*.22;ctl.maxDistance=esc*5;centro();ctl.target.copy(alvo);cam.position.copy(alvo).add(new THREE.Vector3(.80,.20,.58).normalize().multiplyScalar(d*(plan?1.65:1)));ctl.update();}
-let atual='bem-te-vi';async function troca(k){som?.pause();$('#aviso').textContent='Carregando a ave…';atual=k;const eu=++vaga;$('#aviso').hidden=false;marca('#qual',b=>b.dataset.a===k);const f=FICHA[k];
+let atual='bem-te-vi';async function troca(k){som?.pause();$('#aviso').textContent='Carregando a ave…';atual=k;const eu=++vaga;$('#aviso').hidden=false;marca('#qual',b=>b.dataset.a===k);const f=FICHA[k];mostrarConservacao(f.c,$("#conservacao"));
   const fonte=fontes[k],credito=$('#creditoSom');
   credito.replaceChildren();
   if(fonte){
@@ -97,7 +120,14 @@ let atual='bem-te-vi';async function troca(k){som?.pause();$('#aviso').textConte
     cena.fog=ave.dados.poleiro?null:new THREE.Fog(umidas.has(k)?0x8daba1:0x859265,1.07*esc,2.45*esc);
     ambienteAtual=umidas.has(k)||k.startsWith('martim-')||k==='pula-pula-ribeirinho'?1:urbano.has(k)?2:bosque.has(k)?3:0;
     cena.background=fundo(ambienteAtual,cam.aspect);
-    galhos=[0,1].map(i=>{if(!ave.dados.poleiro){const g=i?new THREE.Group():umidas.has(k)?baixio(esc):chao(Math.max(1,esc)*1.6,innerWidth<820?16000:30000,bosque.has(k));if(!i&&esc<1)g.scale.setScalar(esc);if(i)g.position.set(-.8*esc,0,.42*esc);cena.add(g);return g;}const g=galho(ave.dados.poleiro,ave.dados.poleiro*(i?60:80));g.position.set(i?-1.15*esc:0,i?.16*esc:0,i?.55*esc:0);cena.add(g);return g;});
+    galhos=[0,1].map(i=>{if(!ave.dados.poleiro){const g=i?new THREE.Group():umidas.has(k)?baixio(esc):chao(Math.max(1,esc)*1.6,innerWidth<820?16000:30000,bosque.has(k));if(!i&&esc<1)g.scale.setScalar(esc);if(i)g.position.set(-.8*esc,0,.42*esc);cena.add(g);return g;}const {poleiro,tronco}=ave.dados;
+      const g=galho(poleiro,poleiro*(tronco?28:i?60:80),!!tronco);
+      if(tronco){
+        // O eixo do tronco acompanha os dedos. O ponto de pouso continua na origem.
+        g.geometry.rotateY(-Math.PI/2).rotateX(-THREE.MathUtils.degToRad(tronco));
+        g.rotation.y=i?.5:0;
+      }
+      g.position.set(i?-1.15*esc:0,i?.16*esc:0,i?.55*esc:0);cena.add(g);return g;});
     som?.pause();som=new Audio(new URL(`./aves/sons/${k}.mp3`,location.href).href);som.preload='none';$('#canta').textContent=fonte?.sintetico?'Simular':'Cantar';detalhe(0);livre(true);antes.copy(ave.position);enquadra();$('#aviso').hidden=true;window.__pronto=true;history.replaceState(null,'','?ave='+k);
   }catch(e){if(eu===vaga)$('#aviso').textContent='Não consegui carregar esta ave. Recarregue a página.';console.error(e);}}
 function detalhe(n){ave.usarLod(n);marca('#detalhe',b=>+b.dataset.n===n);$('#detalhe span').textContent=(ave.triangulos).toLocaleString('pt-BR')+' triângulos';}

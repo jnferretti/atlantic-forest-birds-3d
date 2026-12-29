@@ -368,7 +368,7 @@
     "edicao": "corte, filtro e volume"
   },
   "sabia-laranjeira": {
-    "autor": "Joaquín (Joaquín Krasuk)",
+    "autor": "Joaquín",
     "licenca": "CC BY 4.0",
     "fonte": "https://www.inaturalist.org/observations/316955140",
     "termos": "https://creativecommons.org/licenses/by/4.0/",
@@ -390,5 +390,173 @@
     "termos": "https://creativecommons.org/licenses/by/4.0/",
     "comercial": true,
     "edicao": "corte, filtro e volume"
+  },
+  "beija-flor-rajado": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/369740079",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "mariquita": {
+    "autor": "Donald Davesne",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/405081967",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "urubu-de-cabeca-vermelha": {
+    "autor": "Garuva 3D",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/gerador/efeitos.mjs",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "sintetico": true
+  },
+  "maitaca-verde": {
+    "autor": "Rodrigo P. Lazaro",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/98299013",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "pia-cobra": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/331297594",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "surucua-grande": {
+    "autor": "Fionn Ó Marcaigh",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/330279334",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "pica-pau-anao-de-coleira": {
+    "autor": "Cajá-manga",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/237571155",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "beija-flor-de-fronte-violeta": {
+    "autor": "Fernando Sessegolo",
+    "licenca": "CC0 1.0",
+    "fonte": "https://www.inaturalist.org/observations/39991597",
+    "termos": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "capitao-de-saira": {
+    "autor": "agujaceratops",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/218263150",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "miudinho": {
+    "autor": "Jennifer Rycenga",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/128992693",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "arapacu-rajado": {
+    "autor": "Fabrício Mil Homens Riella",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/340963137",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "sabia-una": {
+    "autor": "Bruno Henrique Aranda",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/321418830",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "garrinchao-de-bico-grande": {
+    "autor": "Donald Davesne",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/414699703",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "ferro-velho": {
+    "autor": "B. Phalan",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/210942930",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "chorozinho-de-asa-vermelha": {
+    "autor": "Donald Davesne",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/409304888",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "papa-taoca-do-sul": {
+    "autor": "Rodrigo Paiva Lázaro",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/185350081",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "chocao-carijo": {
+    "autor": "Joaquín Krasuk",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/324412592",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "pichorore": {
+    "autor": "Bruno Henrique Aranda",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/394164987",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "sanhaco-de-encontro-azul": {
+    "autor": "Garuva 3D",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://github.com/jnferretti/atlantic-forest-birds-3d/blob/main/aves/gerador/efeitos.mjs",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "sintetico": true
+  },
+  "bico-chato-de-orelha-preta": {
+    "autor": "Richard Littauer",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/331511044",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
+  },
+  "tiziu": {
+    "autor": "Paulo C. O. Cunha",
+    "licenca": "CC BY 4.0",
+    "fonte": "https://www.inaturalist.org/observations/293313825",
+    "termos": "https://creativecommons.org/licenses/by/4.0/",
+    "comercial": true,
+    "edicao": "corte, filtragem, redução de ruído e volume"
   }
 }

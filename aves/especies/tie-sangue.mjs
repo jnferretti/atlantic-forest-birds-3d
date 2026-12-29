@@ -9,10 +9,10 @@ export default molde({
   cor:({k,t,r})=>{const d=t<1.2&&k<8&&k>3?.35:0;return[mix(mix(VERM,ESC,r*.35),ESC,d),VERMP];},
   olho:{p:[768,127],r:.29,iris:[0x4a0f0c,0x7a1c16],pele:0x8a1412,borda:0x2a0c0a,palpebra:0xb81810},
   // a base branca e inchada do bico só existe no macho
-  bico:{cima:[833,121],boca:[806,148],baixo:[828,167],ponta:[894,153],w:.54,curva:1.7,gonis:1.6,gancho:.02,cor:(x,h,sup)=>sup?mix(c(0x141316),c(0x34333a),h*.4):mix(c(0xf4f3f0),c(0x17161a),sm(.52,.60,x))},
-  asa:{punho:[692,372],ponta:[340,535],maior:0x2c1d1d,media:0x331a1a,menor:0x3a1a1a,forro:0x3a2422,maiorP:0x241919},
-  cauda:{base:[390,540],ponta:[222,762],perfil:m=>1-.10*m*m,fechada:1.4},
+  bico:{cima:[833,121],boca:[806,148],baixo:[828,167],ponta:[894,153],w:.54,curva:1.7,gonis:1.6,gancho:.02,cor:(x,h,sup)=>sup?mix(c(0x141316),c(0x34333a),h*.4):mix(c(0xf4f3f0),c(0x17161a),sm(.66,.74,x))},
+  asa:{punho:[692,372],ponta:[340,535],maior:0x111218,media:0x15161b,menor:0x191a20,forro:0x15151b,maiorP:0x101217},
+  cauda:{base:[390,540],ponta:[222,762],perfil:m=>1-.10*m*m,fechada:1.5,larg:1.39},
   perna:{cor:[c(0x3a3a40),c(0x6a6a72)],calcao:0x2a1616},
-  pintas:{primaria:orla(0x171213,0x221b1c,0x3a2a2a,.12),secundaria:orla(0x181314,0x241c1d,0x402c2c,.16),terciaria:orla(0x1b1516,0x281f20,0x4a2c2c,.2),retriz:orla(0x181517,0x252124,0x3a3338,.16),coberta:rampa(.7)},
+  pintas:{primaria:orla(0x0c0d12,0x13151a,0x28292f,.12),secundaria:orla(0x101116,0x16171c,0x2b2b31,.16),terciaria:orla(0x121318,0x191a20,0x2d2e34,.2),retriz:orla(0x0d0e12,0x15171b,0x22252e,.16),coberta:rampa(.7)},
   ficha:{comprimento:'cerca de 19 cm',peso:'cerca de 33 g',asa:'82 mm',bico:'18 mm',cauda:'80 mm',tarso:'21 mm'}
 });

@@ -19,15 +19,72 @@ const BRILHO={
   guara:{sheen:.16,cor:0xff8765,rug:.5,spec:.3},
   'bem-te-vi':{sheen:.12,cor:0xfff0d0,rug:.55,spec:.35},'tucano-de-bico-verde':{sheen:.28,cor:0x7f93b8,rug:.42,spec:.5},'saira-sete-cores':{sheen:.12,cor:0xcfe8ea,rug:.45,spec:.45},'quero-quero':{sheen:.14,cor:0xcfd6e0,rug:.5,spec:.4},'garca-branca-grande':{sheen:.08,cor:0xffffff,rug:.6,spec:.3},
   'tie-preto':{sheen:.11,cor:0x7c86a4,rug:.4,spec:.5},'gralha-azul':{sheen:.12,cor:0x9ab0e0,rug:.42,spec:.45},'guaxe':{sheen:.11,cor:0x7a82a0,rug:.4,spec:.5},'urubu-preto':{sheen:.16,cor:0x8a8480,rug:.5,spec:.4},'tie-sangue':{sheen:.1,cor:0xff8070,rug:.6,spec:.25},'lavadeira-mascarada':{sheen:.08,cor:0xffffff,rug:.6,spec:.3}};
+// Uma trama para todas as espécies. O mipmap apaga as barbas finas à distância.
+let trama;
+function fibras(){
+  if(trama)return trama;
+  const n=256,d=new Uint8Array(n*n);
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){
+    const x=(i+.5)/n-.5,y=1-(j+.5)/n;
+    const a=Math.abs(x-.012*Math.sin(y*6.28));
+    const fase=55*y-28*a*(1-.52*a)+.42*Math.sin(17*y+5*x)+.16*Math.sin(61*y-12*a);
+    const onda=Math.cos(6.283185*fase);
+    const fio=Math.exp(-a*130);
+    const v=127+35*onda+24*Math.sin(fase*1.74+2*Math.sin(33*y))+13*Math.sin(fase*.76+7*x)
+      +39*fio-22*Math.exp(-Math.abs(a-.015)*110);
+    d[j*n+i]=Math.min(255,Math.max(0,Math.round(v)));
+  }
+  trama=new THREE.DataTexture(d,n,n,THREE.RedFormat);
+  trama.wrapS=trama.wrapT=THREE.RepeatWrapping;
+  trama.magFilter=THREE.LinearFilter;trama.minFilter=THREE.LinearMipmapLinearFilter;
+  trama.generateMipmaps=true;trama.needsUpdate=true;
+  return trama;
+}
+function plumagem(s){
+  s.uniforms.tramaPena={value:fibras()};
+  s.fragmentShader='uniform sampler2D tramaPena;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>',`
+    #include <roughnessmap_fragment>
+    // As seis primeiras células de voo ocupam o dobro da altura.
+    float longa = (vMapUv.y < .5 && vMapUv.x < .75) ? 1. : 0.;
+    vec2 celula = vMapUv * vec2(8.,4.-2.*longa);
+    float fibra = texture2D(tramaPena,celula).r-.5;
+    float perto = 1.-smoothstep(.025,.16,length(fwidth(celula)));
+    float ponta = 1.-fract(celula.y);
+    diffuseColor.rgb *= 1.+perto*(1.38*fibra+.19*(ponta-.55));
+    roughnessFactor=clamp(roughnessFactor-.055-.36*fibra,.38,.87);
+  `);
+}
+function cornea(){
+  const m=new THREE.MeshPhysicalMaterial({name:'olho',vertexColors:true,roughness:.38,
+    specularIntensity:.24,clearcoat:1,clearcoatRoughness:.09,envMapIntensity:.56});
+  m.onBeforeCompile=s=>{
+    s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      // Preserva o preto da pupila e recupera os tons escuros da íris.
+      float tom=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b));
+      diffuseColor.rgb*=mix(.53,1.58,smoothstep(.004,.033,tom))-.58*smoothstep(.06,.38,tom);
+    `).replace('#include <opaque_fragment>',`
+      vec3 vista=normalize(vViewPosition);
+      vec3 reflexo=transformDirectionByInverseViewMatrix(reflect(-vista,normal),viewMatrix);
+      float ceu=smoothstep(.48,.94,reflexo.y);
+      float fresnel=1.-clamp(dot(vista,normal),0.,1.);
+      // Luz difusa na parte inferior da íris, sob o reflexo da córnea.
+      outgoingLight+=diffuseColor.rgb*(.16+.44*smoothstep(-.2,.82,-reflexo.y));
+      outgoingLight+=vec3(.046,.064,.086)*ceu*(.16+fresnel);
+      #include <opaque_fragment>
+    `);
+  };
+  return m;
+}
 function material(m,chave,aniso,msaa){
   const b=BRILHO[chave]||BRILHO['bem-te-vi'],o={name:m.name,map:m.map,normalMap:m.normalMap,normalScale:m.normalScale,roughness:m.roughness,metalness:0,vertexColors:true};
   for(const t of[m.map,m.normalMap])if(t){t.anisotropy=aniso;t.needsUpdate=true;}
   if(m.name==='pluma'){
     const r=new THREE.MeshPhysicalMaterial({...o,side:THREE.DoubleSide,alphaTest:.42,sheen:b.sheen,sheenColor:cor(b.cor),sheenRoughness:b.rug,specularIntensity:b.spec});
     // borda da pena nítida em qualquer distância: o alfa é afinado pela derivada na tela e vira cobertura do MSAA
-    r.alphaToCoverage=msaa;Object.assign(r,{blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});r.customProgramCacheKey=()=>'pena'+msaa;r.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',`float lim=mix(.42,.30,smoothstep(1.,6.,length(fwidth(vMapUv))*2048.*.5));
+    r.alphaToCoverage=msaa;Object.assign(r,{blending:THREE.CustomBlending,blendSrc:THREE.OneFactor,blendDst:THREE.ZeroFactor,blendSrcAlpha:THREE.ZeroFactor,blendDstAlpha:THREE.OneFactor});r.customProgramCacheKey=()=>'pena'+msaa;r.onBeforeCompile=s=>{plumagem(s);s.fragmentShader=s.fragmentShader.replace('#include <alphatest_fragment>',`float lim=mix(.42,.30,smoothstep(1.,6.,length(fwidth(vMapUv))*2048.*.5));
       diffuseColor.a=clamp((diffuseColor.a-lim)/max(fwidth(diffuseColor.a),.0001)+.5,0.,1.);if(diffuseColor.a<${msaa?'.02':'.5'})discard;`);};return r;}
-  if(m.name==='olho')return new THREE.MeshPhysicalMaterial({name:'olho',vertexColors:true,roughness:.29,specularIntensity:.38,clearcoat:1,clearcoatRoughness:.065,envMapIntensity:1.1});
+  if(m.name==='olho')return cornea();
   if(m.name==='bico')return new THREE.MeshPhysicalMaterial({...o,clearcoat:.24,clearcoatRoughness:.39});
   return new THREE.MeshStandardMaterial(o);
 }

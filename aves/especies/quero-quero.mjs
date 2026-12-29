@@ -1,7 +1,7 @@
 // Vanellus chilensis, adulto. Medidas: AVONET (asa 226 · bico 35,1 × 6,4 × 7,1 · tarso 74,6 · cauda 101,3 mm).
 import {hex} from '../gerador/ave.mjs';import {sm,mix,H} from '../gerador/atlas.mjs';
 const c=hex,s=h=>[16,8,0].map(b=>((h>>b)&255)/255);// c = linear (vértice), s = sRGB (atlas)
-const CINZA=c(0xa89886),CINZAP=c(0xb9aa98),DORSO=c(0x7d7062),DORSOP=c(0x968877),PRETO=c(0x0e1014),PRETOP=c(0x141a24),BRANCO=c(0xf1efe6),BRONZE=c(0x74502c),VERDE=c(0x4b5a3c),VERMELHO=c(0xa8303c);
+const CINZA=c(0xa89886),CINZAP=c(0xb9aa98),DORSO=c(0x7d7062),DORSOP=c(0x968877),PRETO=c(0x0e1014),PRETOP=c(0x141a24),BRANCO=c(0xf1efe6),BRONZE=c(0xb57231),VERDE=c(0x21846b),VERMELHO=c(0xa8303c);
 const px=(x,y)=>[(x-1130)/53,(1367-y)/53];// pontos traçados na foto de perfil: 53 px por cm, pés em x=1130
 const li=T=>v=>{if(v<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(v<=T[i][0]){const[a,b]=T[i-1],[d,e]=T[i];return b+(e-b)*(v-a)/(d-a);}return T.at(-1)[1];};
 const yColar=li([[3.6,19.2],[4.8,18.6],[5.85,17.7],[6.4,16.6],[7.5,16.7],[8.8,18.2]]),zTras=li([[12.4,2.7],[14.5,2.2],[16,2.5],[17.4,3.0],[19.2,3.7]]);
@@ -30,7 +30,7 @@ export default {
   asa:{comp:22.6,dir:[-.979,-.203],punho:[3.0,16.1],xPonta:1.3,camada:.012,ombro:[.02,.13],largP:2.3,largS:3.3,largT:4.3,
     primarias:[[0,.80,.045],[0,.82,.041],[0,.845,.037],[0,.875,.033],[0,.905,.028],[0,.94,.023],[0,.97,.018],[0,.99,.012],[0,1,.006],[0,.985,.0]],
     secundarias:[[0,.69,.048],[0,.68,.062],[0,.67,.076],[0,.665,.09],[0,.66,.103],[0,.655,.114]],terciarias:[[0,.90,.036],[0,.84,.070],[0,.72,.108]],
-    leque:[-2,24,80],corMaior:r=>r.grupo==='T'?c(0x857868):BRANCO,corMaiorP:c(0x1a1a1e),corMedia:c(0x8b7c6a),corBase:c(0x857868),corMenor:()=>{const h=H(++nc*7.3,3),g=H(nc*2.9,8);return mix(mix(BRONZE,VERDE,h*.8),c(0x5b5560),g*.19);},corForro:c(0xe9e6dd),esporao:[.75,.16,c(0xc4304a)]},corBraco:[.6,.6,.6],
+    leque:[-2,24,80],corMaior:r=>r.grupo==='T'?c(0x857868):BRANCO,corMaiorP:c(0x1a1a1e),corMedia:c(0x8b7c6a),corBase:c(0x857868),corMenor:()=>{const h=H(++nc*7.3,3),g=H(nc*2.9,8);return mix(mix(BRONZE,VERDE,h*.8),c(0x5b5560),g*.19);},corForro:c(0xe9e6dd),esporao:[1.05,.19,c(0xe43649)]},corBraco:[.6,.6,.6],
   cauda:{n:12,dir:[-.972,-.234],base:[-6.4,12.75],comp:10.13,larg:2.0,fechada:.8,perfil:m=>1-.004*m*m,telha:.10,pilha:1},
   bico:{charneira:[9.4,22.0],quina:.72,alto:.8,res:44,
     sup:[[9.6,22.95,22.0,.56],[10.4,22.85,21.85,.47],[11,22.5,21.63,.36],[11.6,22.08,21.4,.30],[12.2,21.68,21.14,.255],[12.8,21.27,20.86,.19],[13.2,20.90,20.62,.115],[13.4,20.60,20.48,.03]],
@@ -41,7 +41,7 @@ export default {
   perna:{x:1.55,calX:.12,cal:[-1.3,7.25],joelho:[.5,14.2,2.0],penas:.60,coxaR:1.45,tarsoR:.235,coxaL:1.9,corCoxa:c(0xe9e6db),cor:(u,o)=>mix(VERMELHO,c(0x4a3138),sm(.05,.8,u)).map(v=>v*(.85+.2*o.y)),corUnha:c(0x1c1a1b),dedo:{r:.17},
     dedos:[{c:.42,r:.10,ang:.1,dx:-.05,dz:-.12,tras:true,unha:.22},{c:2.1,r:.155,ang:-.52,dx:-.12,dz:.06,unha:.5},{c:2.7,r:.165,ang:0,dx:0,dz:.1,unha:.6},{c:2.2,r:.15,ang:.5,dx:.12,dz:.06,unha:.5}]},
   // topete: penas finas e pretas que saem da nuca
-  crista:true,cerdas:[[5.55,23.6,.10,-1,.02,.02,4.9,.075],[5.5,23.45,.18,-1,-.06,.05,4.2,.07],[5.6,23.7,.05,-1,.10,.03,3.7,.065],[5.45,23.3,.26,-1,-.14,.06,3.0,.06],[5.7,23.85,.12,-1,.16,.05,2.6,.055]],
+  crista:true,tufo:true,cerdas:[[6.65,24.09,.10,-1,.54,.03,6.55,.145],[6.6,24.02,.16,-1,.45,.055,5.99,.13],[6.5,23.94,.07,-1,.40,.026,5.52,.124],[6.5,23.86,.22,-1,.29,.075,4.85,.096],[6.46,23.81,.14,-1,.24,.045,4.35,.085]],
   pintas:{
     primaria:(q,x,rel,l,n)=>mix(mix(s(0x0f0f12),s(0x1b1a1e),n),s(0xe8e4da),sm(.16,.08,x)),
     secundaria:(q,x,rel,l,n)=>mix(mix(s(0x101014),s(0x1d1c20),n),s(0xf0eee6),sm(.62,.56,x)),

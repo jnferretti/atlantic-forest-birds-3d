@@ -1,4 +1,4 @@
-// Quatro ilustrações sonoras originais, sem amostras de campo.
+// Ilustrações sonoras originais, sem amostras de campo.
 // Execute com Node.js e FFmpeg. Os intervalos vêm dos perfis de animação.
 import {execFileSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
@@ -11,7 +11,9 @@ const tons = {
   'guara': [283, 241],
   'tapicuru': [418, 366, 387],
   'sai-azul': [5910, 6430, 5020, 6080],
-  'saira-militar': [4380, 4890, 4650, 5280, 4950, 4610]
+  'saira-militar': [4380, 4890, 4650, 5280, 4950, 4610],
+  'sanhaco-de-encontro-azul': [2780,3350,2940,3650],
+  'urubu-de-cabeca-vermelha': [180,140]
 }
 let seed = 471
 function ruido() {
@@ -25,7 +27,7 @@ for (const [id, frequencias] of Object.entries(tons)) {
   tempos[id] = {dur,s}
   const audio = new Float32Array(Math.round(taxa*dur))
   s.forEach(([inicio,fim,volume],n)=>{
-    const hz = frequencias[n]
+    const hz = frequencias[n%frequencias.length]
     const grave = hz < 1000
     let fase=0, ar=0, anterior=0
     for(let i=Math.round(inicio*taxa); i<fim*taxa; i++) {
@@ -40,7 +42,8 @@ for (const [id, frequencias] of Object.entries(tons)) {
       const voz = grave
         ? (.45*sen(fase)+.7*sen(2*fase)+sen(3*fase)+.62*sen(4*fase)+.42*sen(5*fase)+.2*sen(7*fase))*(.76+.22*sen(t*57)+ar)+.19*sopro
         : .8*sen(fase)+.09*sen(2*fase)+.035*(sopro-anterior)
-      audio[i] += envelope*voz
+      // O urubu produz um sopro rouco, sem linha tonal de canto.
+      audio[i] += envelope*(id==='urubu-de-cabeca-vermelha' ? (sopro-ar)*(.76+.19*sen(29*t)) : voz)
       anterior=sopro
     }
   })

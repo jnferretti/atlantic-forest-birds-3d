@@ -1,8 +1,14 @@
 // Adulto de pescoço cinza. Perfil, medidas e tempos estimados.
 import {ardeideo} from './garca-branca-pequena.mjs';
 import {c,mix,sm,lisa,orla} from '../gerador/molde.mjs';
-const verde=orla(0x263e40,0x415c5a,0xb6b399,.14,{ponta:.075});
-export default ardeideo({
+const verde=orla(0x394750,0x586764,0x90978e,.041,{ponta:.025,dentro:true,forca:.76});
+// Borda curva das coberteiras no atlas sRGB, sem preencher o centro.
+const escama=(q,x,r,l,n)=>{
+  const borda=Math.hypot(r*.91,Math.max(0,x-.68)*3.02);
+  const faixa=sm(.78,.89,borda)*sm(1.03,.98,borda)*sm(.15,.55,x);
+  return mix([.27+.08*n,.32+.08*n,.34+.08*n],[.78,.78,.72],faixa);
+};
+const ave=ardeideo({
   chave:'socozinho',nome:'Socozinho',cientifico:'Butorides striata',semente:181,
   comp:40,peso:210,asa:17.5,tarso:4.8,cauda:6.3,bico:6.1,alturaBico:.63,largBico:.65,cabeca:.73,largura:1.31,
   perfil:[
@@ -13,12 +19,15 @@ export default ardeideo({
     [2.9,18.6,6,18.5,1.4],[3.1,19.6,6.3,18.8,1.45],[3.8,20.5,6.9,19,1.5],[4.9,21.2,7.7,19.1,1.45],
     [6.3,21.6,8.5,19.1,1.32],[7.7,21.5,9.2,19.1,1.13],[9,21,9.7,19.2,.88],[10,20.5,10,19.3,.59]],
   dir:[-.91,-.415],punho:[3.7,14.3],baseCauda:[-6,9.1],dirCauda:[-.93,-.368],
-  asaCor:0x385553,forro:0x82898a,coxa:0x999894,reme:lisa(0x29383e,0x445559),tercia:verde,retriz:lisa(0x304648,0x425956),coberta:verde,
+  asaCor:0xbac5c2,forro:0x82898a,coxa:0x999894,reme:lisa(0x29383e,0x445559),tercia:verde,retriz:lisa(0x304648,0x425956),coberta:escama,
   pena:(k,t,j)=>{
-    if(k<6.8&&t<1.55)return {cor:0x344f50,ponta:0x55716d};
+    if(k<7.25&&t<1.83)return {cor:0x39494e,ponta:0x5d6667,L:.69,W:.74,lift:.03};
     if(k>15.8&&t<1.14+.07*j)return {cor:0x172d2c,ponta:0x243c3b,L:k<19?1.9:1,lift:.12};
-    if(k>15&&t>1.72&&t<2.02)return {cor:0x393939};
-    if(k>6&&t>2.45)return {cor:t>2.93||j>.28?0x866342:0xe7dfcc};
+    if(k>15&&t>1.79&&t<1.95)return {cor:0x393939};
+    if(k>6&&t>2.38){
+      const ruivo=t>2.69+.05*j&&t<2.93+.04*j;
+      return {cor:ruivo?0x935033:0xdad6cb,ponta:ruivo?0xbe7952:0xf2f0e5};}
+    if(k>7.1&&t>1.13)return {cor:0x737f86,ponta:0x929da1};
     return {cor:k<7?0xb1afa5:0x858889,ponta:0xadb0aa};
   },
   loro:0xc4b344,olho:.49,iris:[0xeabd26,0xffe369],corBico:(x,h,s)=>s?c(0x20262a):mix(c(0xd9bb66),c(0x303333),sm(.32,.87,x)),
@@ -29,3 +38,12 @@ export default ardeideo({
   bote:[[0],[.65,9,18,5,-.5,.1,.4],[1.3,15,-9,6,-1,.2,.65],[2.4,16,-7,7,-1,.22,.65],
     [2.53,37.5,-5,34,-2,1.5,2.3,14],[2.64,37.5,-5,34,-2,1.45,2.3,1],[2.94,12,0,-8,-.6,.2,0,2],[3.27,2,0,-24,0,.25,0,8],[3.9]]
 });
+
+// As penas do flanco ficam sob as fileiras de coberteiras quando a asa fecha.
+const pluma=ave.pluma;
+ave.pluma=(k,t,p,j)=>{
+  const pena=pluma(k,t,p,j);
+  if(k<8.2&&t>.38&&t<2.1)pena.sobre=0;
+  return pena;
+};
+export default ave;

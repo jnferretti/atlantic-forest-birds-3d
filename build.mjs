@@ -27,3 +27,16 @@ for (const name of ['LICENSE','LICENSE-three.txt','LICENSE-meshoptimizer.txt','C
     await copyFile(file, 'site/' + file);
   }
 }
+
+// Créditos completos em um único arquivo, inclusive para o jogo sem conexão.
+const avisos = ['aves/CREDITOS.md', 'aves/LICENSING.md', 'aves/LICENSE',
+  'aves/LICENSE-three.txt', 'aves/LICENSE-meshoptimizer.txt'];
+const textos = await Promise.all(avisos.map(f => readFile('site/' + f, 'utf8')));
+const inventario = await readFile('docs/aves/README.md', 'utf8');
+const fontes = inventario.split('## Fontes e licenças')[1]?.split('## Como contribuir')[0]?.trim();
+if (!fontes) throw Error('Faltam os créditos dos dados de Garuva');
+await writeFile('site/CREDITOS.txt', [
+  'Aves da Mata Atlântica em 3D — Garuva 3D',
+  'https://github.com/jnferretti/atlantic-forest-birds-3d',
+  ...textos, 'Registros de Garuva', fontes
+].join('\n\n') + '\n');

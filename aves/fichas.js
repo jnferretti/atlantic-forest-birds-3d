@@ -1,7 +1,29 @@
+import {situacaoSC,fonteSC} from './conservacao.js';
 import {ambientes} from './ambientes.js';
 import inventario from '../docs/aves/garuva.csv?raw';
 
 const notas = {
+  'beija-flor-rajado':['Beija-flor-rajado','Ramphodon naevius','O longo bico curvo alcança flores profundas. Repare nas estrias escuras sobre o peito claro.'],
+  'mariquita':['Mariquita','Setophaga pitiayumi','Percorre os ramos finos em busca de insetos. O amarelo da garganta se destaca sob a máscara do macho.'],
+  'urubu-de-cabeca-vermelha':['Urubu-de-cabeça-vermelha','Cathartes aura','Plana com as asas em um V raso. A cabeça nua do adulto é vermelha e a parte inferior das asas tem dois tons.'],
+  'maitaca-verde':['Maitaca-verde','Pionus maximiliani','Voa em grupos entre árvores altas. O vermelho sob a cauda aparece melhor quando ela muda de posição.'],
+  'pia-cobra':['Pia-cobra','Geothlypis velata','Busca insetos no capim úmido e na vegetação de brejo. O macho tem uma máscara preta sobre a garganta amarela.'],
+  'surucua-grande':['Surucuá-grande','Trogon viridis','Costuma observar a mata de um galho horizontal. O amarelo do ventre contrasta com a cabeça escura do macho.'],
+  'pica-pau-anao-de-coleira':['Pica-pau-anão-de-coleira','Picumnus temminckii','Explora galhinhos e bambus atrás de larvas. As pintas claras da cabeça ajudam a distinguir este pequeno pica-pau.'],
+  'beija-flor-de-fronte-violeta':['Beija-flor-de-fronte-violeta','Thalurania glaucopis','A fronte do macho muda de brilho com o ângulo da luz. Visita flores e também captura pequenos insetos.'],
+  'capitao-de-saira':['Capitão-de-saíra','Attila rufus','O capuz cinza contrasta com o corpo ferrugem. Espreita as presas entre ramos da mata.'],
+  'miudinho':['Miudinho','Myiornis auricularis','É uma das menores aves da floresta. Procure a faixa clara junto à orelha e a cauda curta.'],
+  'arapacu-rajado':['Arapaçu-rajado','Xiphorhynchus fuscus','Sobe pelos troncos à procura de insetos nas frestas. A cauda firme ajuda a apoiar o corpo na casca.'],
+  'sabia-una':['Sabiá-una','Turdus flavipes','O macho tem corpo cinza, cabeça escura e pernas amarelas. Visita árvores carregadas de frutos.'],
+  'garrinchao-de-bico-grande':['Garrinchão-de-bico-grande','Cantorchilus longirostris','O bico comprido e curvo alcança frestas no emaranhado da vegetação. Muitas vezes se ouve o casal antes de vê-lo.'],
+  'ferro-velho':['Ferro-velho','Euphonia pectoralis','O nome lembra o chamado metálico. No macho, o peito castanho contrasta com o dorso escuro.'],
+  'chorozinho-de-asa-vermelha':['Chorozinho-de-asa-vermelha','Herpsilochmus rufimarginatus','Ao acompanhar bandos mistos, procura insetos entre as folhas. Observe a faixa ruiva na asa.'],
+  'papa-taoca-do-sul':['Papa-taoca-do-sul','Pyriglena leucoptera','Acompanha formigas de correição para capturar os pequenos animais que fogem delas. O olho vermelho chama a atenção.'],
+  'chocao-carijo':['Chocão-carijó','Hypoedaleus guttatus','As manchas claras quebram o desenho escuro do dorso. Procura insetos entre cipós e folhas da copa.'],
+  'pichorore':['Pichororé','Synallaxis ruficapilla','A coroa ruiva e a cauda comprida aparecem entre os ramos baixos. Costuma andar em pares na mata fechada.'],
+  'sanhaco-de-encontro-azul':['Sanhaço-de-encontro-azul','Thraupis cyanoptera','Uma mancha azul marca o encontro da asa com o corpo. Visita árvores frutíferas nas encostas da serra.'],
+  'bico-chato-de-orelha-preta':['Bico-chato-de-orelha-preta','Tolmomyias sulphurescens','O bico largo ajuda a capturar insetos na folhagem. A pequena mancha atrás do olho dá nome à espécie.'],
+  'tiziu':['Tiziu','Volatinia jacarina','Na época reprodutiva, o macho salta acima do capim e exibe o branco sob as asas enquanto vocaliza.'],
   'garca-branca-pequena':['Garça-branca-pequena','Egretta thula','Os pés amarelos contrastam com as pernas pretas. Na água rasa, mexe os pés para desalojar pequenas presas.'],
   'garca-azul':['Garça-azul','Egretta caerulea','A plumagem azul-ardósia é do adulto. Os jovens começam brancos e passam por uma fase malhada.'],
   savacu:['Savacu','Nycticorax nycticorax','Ao entardecer, deixa o abrigo nas árvores para pescar. Repare no olho vermelho e no dorso escuro do adulto.'],
@@ -28,8 +50,8 @@ const notas = {
   'pula-pula':['Pula-pula','Basileuterus culicivorus','Salta entre os ramos baixos à procura de insetos. Duas faixas escuras ladeiam a coroa amarela.']
 };
 const contagem = new Map(inventario.trim().split(/\r?\n/).slice(1).map(l=>{
-  const [nome,,registros,dias] = l.split(',');
-  return [nome,{registros,dias}];
+  const [nome,,registros,dias,primeira,ultima] = l.split(',');
+  return [nome,{registros,dias,primeira,ultima}];
 }));
 export function incluirFichas(fichas,menu){
   const inicio = menu.firstElementChild;
@@ -37,8 +59,8 @@ export function incluirFichas(fichas,menu){
     const titulo=document.createElement('h3'), linha=document.createElement('div');
     titulo.textContent=grupo;
     for(const chave of Object.keys(aves)){
-      const [n,c,t]=notas[chave], {registros,dias}=contagem.get(c);
-      fichas[chave]={n,c,t,m:[['Registros',registros],['Dias distintos',dias],['Município','Garuva']]};
+      const [n,c,t]=notas[chave];
+      fichas[chave]={n,c,t,m:[]};
       const botao=document.createElement('button');
       botao.dataset.a=chave;
       botao.textContent=n;
@@ -47,4 +69,18 @@ export function incluirFichas(fichas,menu){
     menu.insertBefore(titulo,inicio);
     menu.insertBefore(linha,inicio);
   }
+}
+
+export function mostrarConservacao(nome, painel){
+  const {registros,dias,primeira,ultima}=contagem.get(nome);
+  const data=iso=>iso.split('-').reverse().join('/');
+  const datas=primeira===ultima?data(primeira):data(primeira)+' a '+data(ultima);
+  const resumo=painel.querySelector('summary');
+  resumo.querySelector('strong').textContent=situacaoSC(nome);
+  painel.classList.toggle('vulneravel',situacaoSC(nome).includes('(VU)'));
+  resumo.querySelector('span').textContent='Garuva · '+registros+(registros==='1'?' registro':' registros')+
+    ' em '+dias+(dias==='1'?' dia':' dias');
+  painel.querySelector('small').textContent=datas+' · GBIF, consulta de 28/12/2026. Os registros dependem de onde e quando houve observação. Não contam indivíduos nem medem raridade.';
+  painel.querySelector('a').href=fonteSC;
+  painel.open=false;
 }

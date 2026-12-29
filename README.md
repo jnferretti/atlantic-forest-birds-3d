@@ -1,16 +1,14 @@
 # Aves da Mata Atlântica em 3D
 
-[Explorar a galeria](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Ver as 49 espécies](aves/README.md#espécies) · [Baixar modelos GLB](aves/modelos/) · [Consultar créditos](aves/CREDITOS.md)
+[Explorar a galeria](https://jnferretti.github.io/atlantic-forest-birds-3d/) · [Ver as 70 espécies](aves/README.md#espécies) · [Baixar modelos GLB](aves/modelos/) · [Consultar créditos](aves/CREDITOS.md)
 
-Do bem-te-vi ao tucano-de-bico-verde, esta coleção reúne **49 espécies registradas em Garuva, Santa Catarina**. Na galeria, você pode girar os modelos, observar o voo e ouvir os cantos. Cada ave tem um esqueleto animado e três níveis de detalhe. Há [45 gravações de campo](aves/CREDITOS.md#sons). Para o guará, o tapicuru, a saíra-militar e o saí-azul, a galeria oferece efeitos sintéticos identificados como simulações.
+Do bem-te-vi ao tucano-de-bico-verde, esta coleção reúne **70 espécies registradas em Garuva, Santa Catarina**. Na galeria, você pode girar os modelos, observar o voo e ouvir os cantos. Cada ave tem um esqueleto animado e três níveis de detalhe. Há [64 gravações de campo](aves/CREDITOS.md#sons). Para o guará, o tapicuru, a saíra-militar, o saí-azul, o urubu-de-cabeça-vermelha e o sanhaço-de-encontro-azul, a galeria oferece efeitos sintéticos identificados como simulações.
 
-*Explore 49 animated bird species from southern Brazil in the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) or download the GLB files for Three.js and Blender. Audio includes 45 field recordings and four clearly marked synthetic effects.*
+*Explore 70 animated bird species from southern Brazil in the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) or download the GLB files for Three.js and Blender. Audio includes 64 field recordings and six clearly marked synthetic effects.*
 
 [![Aves da Mata Atlântica — abrir trailer](trailer/capa.jpg)](https://raw.githubusercontent.com/jnferretti/atlantic-forest-birds-3d/main/trailer/aves.mp4)
 
 **[▶ Trailer · 21 s · Full HD](https://raw.githubusercontent.com/jnferretti/atlantic-forest-birds-3d/main/trailer/aves.mp4)** · [Créditos do vídeo](trailer/CREDITOS.md)
-
-O trailer antecipa a expansão para 70 espécies. A galeria publicada reúne 49.
 
 ## Como usar os modelos
 
@@ -27,7 +25,7 @@ npm ci
 npm run dev
 ```
 
-Abra [a galeria local](http://127.0.0.1:5199/aves.html). Para executar os testes, use `npm test`. Para gerar o site estático na pasta `site/`, use `npm run build`.
+Abra [a galeria local](http://127.0.0.1:5199/aves.html). Para executar os testes, use `npm test`. Para gerar o site estático na pasta `site/`, use `npm run build`. A compilação reúne os créditos e as licenças em `site/CREDITOS.txt`. Inclua o arquivo nos créditos do jogo e acrescente quaisquer alterações feitas na integração.
 
 ## Fontes e contribuições
 
