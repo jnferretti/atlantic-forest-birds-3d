@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = re.compile(r'aves/(?:(?:especies|gerador)/[a-z0-9-]+\.mjs|modelos/[a-z0-9-]+\.glb|sons/(?:[a-z0-9-]+\.mp3|silabas\.json)|index\.js|cena\.js|aves\.test\.mjs)')
-OTHER = re.compile(r'(?:README\.md|\.gitignore|package(?:-lock)?\.json|aves\.html|build\.mjs|tools/revisar\.py|docs/aves/(?:README\.md|inventario\.py|garuva\.csv)|aves/(?:ambientes\.js|fichas\.js|fundos\.webp|sons/fontes\.json|blender/[a-z0-9-]+\.blend|LICENSE(?:-(?:three|meshoptimizer)\.txt)?|(?:README|CREDITOS|LICENSING)\.md|bancada\.html|fotos\.mjs|conferir_blender\.py))')
+OTHER = re.compile(r'(?:trailer/(?:aves\.mp4|capa\.jpg|CREDITOS\.md)|README\.md|\.gitignore|package(?:-lock)?\.json|aves\.html|build\.mjs|tools/revisar\.py|docs/aves/(?:README\.md|inventario\.py|garuva\.csv)|aves/(?:ambientes\.js|fichas\.js|fundos\.webp|sons/fontes\.json|blender/[a-z0-9-]+\.blend|LICENSE(?:-(?:three|meshoptimizer)\.txt)?|(?:README|CREDITOS|LICENSING)\.md|bancada\.html|fotos\.mjs|conferir_blender\.py))')
 PRIVATE = re.compile(rb'/(?:Users|home)/[\w.-]+/|[A-Z]:\\Users\\|[\w.+-]+@[\w.-]+\.[a-z]{2,}|https?://[^/\s]+:[^/\s]+@', re.I)
 
 

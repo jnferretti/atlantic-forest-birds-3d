@@ -6,6 +6,12 @@ Do bem-te-vi ao tucano-de-bico-verde, esta coleção reúne **49 espécies regis
 
 *Explore 49 animated bird species from southern Brazil in the [interactive gallery](https://jnferretti.github.io/atlantic-forest-birds-3d/) or download the GLB files for Three.js and Blender. Audio includes 45 field recordings and four clearly marked synthetic effects.*
 
+[![Aves da Mata Atlântica — abrir trailer](trailer/capa.jpg)](https://raw.githubusercontent.com/jnferretti/atlantic-forest-birds-3d/main/trailer/aves.mp4)
+
+**[▶ Trailer · 21 s · Full HD](https://raw.githubusercontent.com/jnferretti/atlantic-forest-birds-3d/main/trailer/aves.mp4)** · [Créditos do vídeo](trailer/CREDITOS.md)
+
+O trailer antecipa a expansão para 70 espécies. A galeria publicada reúne 49.
+
 ## Como usar os modelos
 
 - **Na galeria**, clique no nome da ave para escolher uma espécie. Abra o seletor novamente e clique em **Baixar GLB** para salvar o modelo exibido.
